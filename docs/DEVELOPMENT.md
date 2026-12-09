@@ -2,9 +2,9 @@
 
 ## 시작 전
 - 현재 Mac CPU 아키텍처, macOS, Xcode/Swift 버전, iOS SDK 및 Simulator, 실제 iPhone/iPad OS를 확인한다. Intel Mac을 포함한 실제 개발 환경 호환성을 확인하고 최소 지원 버전을 기록한다.
-- 실제 저장소 및 `AGENTS.md`를 먼저 읽고 기존 정상 코드를 보존한다.
+- 저장소 동기화와 문서 우선순위는 [AGENTS](../AGENTS.md)를 따른다.
 - 초기 빌드는 Xcode 기반. 실제 scheme 및 빌드/실행 방법을 README에 갱신한다. 기본 한국어/영어 로컬라이제이션 구조를 마련한다.
-- macOS 앱을 먼저 실행하여 QR을 열고, iOS 앱에서 스캔하여 연결한다. iOS 로컬 네트워크 및 카메라 권한 안내를 추가한다.
+- 앱 타깃 구현 후 Mac 앱에서 QR을 열고 iOS 앱에서 스캔하는 설치·실행 절차를 README에 추가한다. 로컬 네트워크와 카메라 권한 절차도 함께 기록한다.
 - iOS 실기기 설치는 Xcode 서명 및 프로비저닝 필요. 무료 Personal Team의 프로비저닝은 7일 후 만료된다. GitHub에 소스를 공개해도 제약은 사라지지 않는다.
 
 ## 확인한 개발 환경
@@ -22,15 +22,10 @@
 
 확인 명령은 `uname -m`, `sw_vers`, `xcodebuild -version`, `xcrun swift --version`, `xcodebuild -showsdks`, `xcrun simctl list runtimes`, `xcrun devicectl list devices`, `security find-identity -v -p codesigning`이다. 서명 식별자와 기기 식별자는 저장소에 기록하지 않는다.
 
-## 문서 관리
-- README는 현재 실제 구현 상태와 실행 방법을 나타낸다.
-- VISION은 장기 요구사항, PROTOTYPE은 현재 범위, ROADMAP은 후속 단계. 장기 기능을 초기 구현으로 혼동하지 않는다.
-- ARCHITECTURE/SECURITY는 실제 결정에 맞게 갱신하며 PROTOCOL.md를 구체화한다.
-- TEST_PLAN은 목표 테스트, TEST_REPORT는 실제 결과로 분리한다.
-- CHANGELOG.md에는 완료된 기능만 기록하고 알려진 제약을 포함한다.
-- 정식 이름과 라이선스는 아직 지정하지 않는다. 비밀, 빌드 산출물, 개인 서명 설정은 커밋하지 않는다.
-- 하나의 GitHub 저장소에 코드와 위 문서를 함께 관리한다. 기존 저장소가 없으면 이름과 공개 여부를 확인하고 생성/푸시한다. 자동 공개 배포 금지.
+## 개발 결과 기록
+
+실제 scheme과 destination을 README에, 환경별 검증 결과를 [TEST_REPORT](TEST_REPORT.md)에 기록한다. 다음 작업과 제약은 [STATUS](STATUS.md)와 [KNOWN_ISSUES](KNOWN_ISSUES.md)를 참고한다. 개발 완료 및 문서 갱신 절차는 [AGENTS](../AGENTS.md)를 따른다. 빌드 산출물과 개인 서명 설정은 커밋에서 제외한다.
 
 ## 참고 자료
-- https://developer.apple.com/help/account/basics/about-your-developer-account/
-- https://developer.apple.com/documentation/Technotes/tn3179-understanding-local-network-privacy
+- [Apple Developer 계정 및 Personal Team](https://developer.apple.com/help/account/basics/about-your-developer-account/)
+- [Apple 로컬 네트워크 개인정보 보호](https://developer.apple.com/documentation/Technotes/tn3179-understanding-local-network-privacy)
