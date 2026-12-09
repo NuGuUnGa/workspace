@@ -10,7 +10,7 @@ v0.1 기능 검증용 프로토타입. 성공 기준은 [PROTOTYPE](PROTOTYPE.md
 
 ## 현재 구현 상태
 
-실행 가능한 제품 앱에 앞서 공통 Swift 패키지의 QR v1과 로컬 일회용 인증 로직을 구현했다. [ARCHITECTURE](ARCHITECTURE.md), [PROTOCOL](PROTOCOL.md)
+실행 가능한 제품 앱에 앞서 공통 Swift 패키지의 QR v1과 로컬 일회용 인증 로직을 구현했다. 공통 패키지는 공식 개발 저장소인 [NuGuUnGa/tili](https://github.com/NuGuUnGa/tili)에서 관리한다. [ARCHITECTURE](ARCHITECTURE.md), [PROTOCOL](PROTOCOL.md)
 
 ## 완료된 기능
 
@@ -19,7 +19,7 @@ v0.1 기능 검증용 프로토타입. 성공 기준은 [PROTOTYPE](PROTOTYPE.md
 
 ## 진행 중인 기능
 
-현재 기능 구현 작업 항목은 없다. 이번 작업에서는 저장소 문서를 정비했다.
+현재 기능 구현 작업 항목은 없다. 저장소를 분리하고 기존 패키지를 이전했다. [CHANGELOG](CHANGELOG.md)
 
 ## 미구현 기능
 
@@ -29,10 +29,12 @@ v0.1 기능 검증용 프로토타입. 성공 기준은 [PROTOTYPE](PROTOTYPE.md
 
 ## 검증 완료 항목
 
-- 동일한 공통 패키지 테스트 6개가 Apple Silicon Mac과 iPhone·iPad 시뮬레이터에서 각각 통과했다.
+- tili로 이전한 공통 패키지 테스트 6개가 Apple Silicon Mac, iPhone 17 Pro 및 iPad Pro 13-inch (M5) 시뮬레이터(iOS 26.5)에서 각각 통과했다.
 - iOS `arm64` 기기 타깃 패키지 빌드와 macOS `x86_64` 패키지 교차 빌드를 확인했다. [TEST_REPORT](TEST_REPORT.md)
 
 ## 미검증 및 차단 항목
+
+- 이전 검증에서 iPhone 18 Pro(iOS 27.0)의 XCTest 러너가 시작 단계에서 정체됐다. [KNOWN_ISSUES](KNOWN_ISSUES.md)
 
 - 실제 Wi-Fi 페어링, TLS 서버 신원 확인, Keychain·철회·재연결, 제품 앱 및 연동 테스트는 미실행이다.
 - 마지막 기기 확인 때 등록된 iPhone·iPad가 연결 불가였다. Intel Mac 네이티브 실행 및 최소 타깃 macOS 14·iOS/iPadOS 17 실행도 미검증이다. [KNOWN_ISSUES](KNOWN_ISSUES.md)

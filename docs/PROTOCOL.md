@@ -2,7 +2,7 @@
 
 ## 구현된 QR v1
 
-공통 패키지는 최대 512바이트의 JSON 페어링 제안을 읽고 쓰며, 인코더는 UTF-8을 출력한다. [스키마](../shared/protocol/pairing-v1.schema.json)와 [테스트 전용 예시](../packages/SharedSwift/Tests/SharedSwiftTests/Fixtures/pairing-v1.json)를 참고한다.
+공통 패키지는 최대 512바이트의 JSON 페어링 제안을 읽고 쓰며, 인코더는 UTF-8을 출력한다. [스키마](https://github.com/NuGuUnGa/tili/blob/main/shared/protocol/pairing-v1.schema.json)와 [테스트 전용 예시](https://github.com/NuGuUnGa/tili/blob/main/packages/SharedSwift/Tests/SharedSwiftTests/Fixtures/pairing-v1.json)를 참고한다.
 
 | 필드 | 규격 |
 |---|---|

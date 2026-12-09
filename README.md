@@ -1,28 +1,21 @@
-# Desktop Companion (working title)
+# tili (틸리)
 
-남는 휴대폰과 태블릿을 컴퓨터의 무선 제어 패널, 실시간 개발 모니터, 감성 디스플레이로 활용하는 프로젝트. 정식 이름과 라이선스는 미정이다.
+스마트폰과 태블릿을 나만의 무선 데스크톱 컨트롤러로 바꾸는 커스터마이징 플랫폼.
 
-## 현재 목표: v0.1
-MacBook 한 대와 iPhone/iPad를 같은 Wi-Fi에서 QR로 연결하고 실제 시스템 정보, 음량 제어, Codex, GitHub, 미디어 및 기본 위젯을 검증한다. 최종 UI는 프로젝트 소유자가 직접 디자인한다. 공식 Monorepo는 [NuGuUnGa/workspace](https://github.com/NuGuUnGa/workspace)이며, 2026-12-09 GitHub API에서 공개(`public`) 상태를 확인했다. 저장소 공개 상태와 제품 배포 계획은 각각 [DECISIONS](docs/DECISIONS.md)와 [ROADMAP](docs/ROADMAP.md)에 기록한다.
+## 저장소
 
-현재 공통 Swift 패키지가 QR 데이터 검증과 일회용 페어링 비밀의 수명 주기를 처리한다. macOS Agent, iOS/iPadOS 앱 및 실제 Wi-Fi 페어링은 구현 전이다. 상세 진행 상황은 [STATUS](docs/STATUS.md)를 참고한다.
+| 저장소 | 역할 |
+|---|---|
+| [NuGuUnGa/workspace](https://github.com/NuGuUnGa/workspace) | 공식 기획, 개발 지침, 결정, 진행 및 검증 기록. 초기 코드와 Git 이력은 개발 기록으로 보존한다. |
+| [NuGuUnGa/tili](https://github.com/NuGuUnGa/tili) | 공식 개발 저장소. 새 앱·Agent, 공통 패키지, 프로토콜 구현, 테스트, 빌드·배포 설정을 관리한다. |
 
-## 현재 코드 빌드 및 테스트
+## 현재 목표 (v0.1)
 
-Xcode를 선택한 Mac에서 저장소 루트 기준으로 실행한다.
+MacBook 한 대와 iPhone/iPad를 같은 Wi-Fi에서 QR로 연결하고 실제 시스템 정보, 음량 제어, Codex, GitHub, 미디어 및 기본 위젯을 검증한다. 최종 UI/UX와 브랜드 디자인은 프로젝트 소유자가 제작한다.
 
-```sh
-xcode-select -p
-xcrun swift test --package-path packages/SharedSwift
-cd packages/SharedSwift
-xcodebuild -list
-xcodebuild -scheme SharedSwift -showdestinations
-xcodebuild -scheme SharedSwift \
-  -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.0' \
-  -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO test
-```
+공통 Swift 패키지는 QR 데이터 검증과 일회용 페어링 비밀의 수명 주기를 처리한다. macOS Agent, iOS/iPadOS 앱 및 실제 Wi-Fi 페어링은 구현 전이다. [STATUS](docs/STATUS.md)
 
-설치된 시뮬레이터가 다르면 `-showdestinations`에 표시된 이름과 OS를 사용한다. 앱 설치·실행과 카메라 페어링 절차는 앱 타깃이 추가되면 문서화한다. 개발 환경과 재현 명령은 [DEVELOPMENT](docs/DEVELOPMENT.md), 검증 범위는 [TEST_REPORT](docs/TEST_REPORT.md)를 참고한다.
+공통 패키지의 빌드·테스트는 tili 체크아웃에서 실행한다. [tili README](https://github.com/NuGuUnGa/tili/blob/main/README.md), [DEVELOPMENT](docs/DEVELOPMENT.md), [TEST_REPORT](docs/TEST_REPORT.md)
 
 ## 프로젝트 문서
 

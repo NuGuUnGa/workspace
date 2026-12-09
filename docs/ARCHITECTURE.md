@@ -2,6 +2,8 @@
 
 ## 실제 구현
 
+아래 구현 경로는 [NuGuUnGa/tili](https://github.com/NuGuUnGa/tili)를 기준으로 한다.
+
 - `packages/SharedSwift`는 앱 간에 공유할 QR JSON 코덱, 페어링 오류 타입과 일회용 비밀 검증을 제공한다. [QR v1 규격](PROTOCOL.md#구현된-qr-v1)
 - `shared/protocol`에 QR JSON Schema를, 패키지 테스트 리소스에 fixture를 둔다. 현재 동작은 공통 패키지 내부에서 검증했다. [TEST_REPORT](TEST_REPORT.md)
 
@@ -24,7 +26,7 @@
 - GitHub: 공식 GraphQL `contributionsCollection.contributionCalendar` 및 REST/GraphQL의 읽기 전용 저장소 조회. 토큰의 실제 권한에 따른 결과를 표시하고 rate limit 준수.
 - 음악: Apple Music에서 공개적으로 지원되는 AppleScript/자동화 등으로 검증. 비공개 시스템 프레임워크에 의존하지 않는다. Automation 권한이 필요한 경우 안내. 앱/단축키 실행은 등록된 타입만 허용.
 
-## 저장소 구조 (목표)
+## tili 저장소 구조 (목표)
 ```
 apps/ios/
 apps/macos-agent/
@@ -35,13 +37,11 @@ shared/layout-schema/
 shared/action-schema/
 presets/
 tests/fixtures/
-docs/
 .github/workflows/
 AGENTS.md
 README.md
-CODEX_PROMPT.md
 ```
-Android·Windows 디렉터리와 플러그인 SDK는 해당 마일스톤에 추가한다. 빈 스캐폴딩을 불필요하게 생성하지 않는다.
+상세 명세와 진행 기록은 [NuGuUnGa/workspace](https://github.com/NuGuUnGa/workspace)에서 관리한다. Android·Windows 디렉터리와 플러그인 SDK는 해당 마일스톤에 추가한다. 빈 스캐폴딩을 불필요하게 생성하지 않는다.
 
 ## 장기 개발 범위
 

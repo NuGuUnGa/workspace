@@ -6,3 +6,8 @@
 - macOS 및 iOS/iPadOS 공통 QR v1 코덱과 JSON 스키마, 일회용 페어링 비밀의 만료·취소·시도 제한·단일 사용 검증을 추가했다.
 - Mac 개발 환경, 패키지 검증 명령 및 실기기 제약을 기록했다.
 - 문서 작업 흐름과 결정·제약 기록을 정비하고, 공통 패키지 검증과 앱·실기기 검증 범위를 구분했다. GitHub API에서 확인한 저장소 공개 상태를 README에 반영했다.
+
+## 2026-12-09 저장소 분리
+
+- 프로젝트 이름을 tili(틸리)로 확정하고 workspace에 공식 개발 지침, 상세 기획, 개발 진행 및 검증 기록을 모았다. 기존 코드와 Git 이력은 workspace에 보존했다. [D007](DECISIONS.md#d007-프로젝트-이름과-저장소-분리)
+- workspace의 원본 구현 [`1aa8ef9988583ed160a1587b184c5bff7b691b93`](https://github.com/NuGuUnGa/workspace/commit/1aa8ef9988583ed160a1587b184c5bff7b691b93)을 기준으로 공통 Swift 패키지, QR v1 스키마, 테스트와 fixture 및 `.gitignore`를 옮겼다. tili의 첫 커밋 [`bd6aa9b38ea7469e66094a20ca12665ccd462d84`](https://github.com/NuGuUnGa/tili/commit/bd6aa9b38ea7469e66094a20ca12665ccd462d84)을 푸시하고 원격 `main`의 SHA를 대조했다.

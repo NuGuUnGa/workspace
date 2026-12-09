@@ -28,7 +28,7 @@
 
 ### 재현 명령
 
-저장소 루트에서 아래와 같이 실행한다. 시뮬레이터 이름이나 버전은 `-showdestinations` 결과에 맞춰 선택한다. 기기 타깃과 Intel 타깃은 공통 패키지를 빌드한다.
+첫 구현 검증은 workspace에서 실행했다. 현재 같은 명령은 tili 체크아웃의 루트에서 실행한다. 시뮬레이터 이름이나 버전은 `-showdestinations` 결과에 맞춰 선택한다. 기기 타깃과 Intel 타깃은 공통 패키지를 빌드한다.
 
 ```sh
 xcrun swift test --package-path packages/SharedSwift
@@ -51,3 +51,27 @@ xcodebuild -scheme SharedSwift -destination 'generic/platform=macOS' \
 |---|---|---|---|---|---|
 | 문서 및 링크 | 정적 확인 | 공식 저장소의 로컬 `main` | `git ls-files '*.md'`로 문서 목록 확인, `git diff --check`, 경로·제목 앵커 검사 및 외부 URL HTTP 응답 확인 | Markdown 16개, 내부 링크·앵커 88건, 외부 URL 10개, 문서 전용 변경 범위와 기존 테스트 결과의 환경별 구분을 확인했다. | PASS |
 | 제품 빌드·재시험 | 변경 적용 범위 | 문서 전용 작업 | 실행 없음 | 기존 제품 코드를 변경하지 않아 이번 문서 변경의 검증에 적용되지 않는다. 위 제품 검증 기록은 이전 실행 결과다. | NOT APPLICABLE |
+
+## 2026-12-09 tili 이전 검증
+
+tili의 초기 개발 커밋 [`bd6aa9b38ea7469e66094a20ca12665ccd462d84`](https://github.com/NuGuUnGa/tili/commit/bd6aa9b38ea7469e66094a20ca12665ccd462d84)을 검증했다. Apple Silicon, macOS 27.2.1, Xcode 27.0 및 Swift 6.4에서 실행했다.
+
+| 항목 | 실제 환경 및 절차 | 결과 |
+|---|---|---|
+| 소스·테스트 이전 | 양쪽 Git 트리에서 패키지·스키마·ignore 파일 7개의 경로, 모드 및 blob ID 대조. 스테이징한 파일의 키·토큰 패턴과 테스트 fixture 검토. | PASS. 7개 파일 일치. 커밋 대상에서 실제 자격 증명은 발견되지 않았다. |
+| 빌드 및 T01·T03 일부 | Apple Silicon Mac, tili README의 `xcrun swift build`와 `xcrun swift test` | PASS. 패키지 빌드 및 테스트 6/6. |
+| iPhone 시뮬레이터 T01·T03 일부 | iPhone 17 Pro, iOS 26.5, 단일 destination `xcodebuild test` | PASS. 동일한 패키지 테스트 6/6. |
+| iPhone 18 Pro 재검증 | iOS 27.0, 다중 destination 실행 후 단일 destination 재시도 | BLOCKED. 두 시도에서 테스트 러너가 실행을 시작하지 않아 중단했다. |
+| iPad 시뮬레이터 T01·T03 일부 | iPad Pro 13-inch (M5), iOS 26.5, `xcodebuild test` | PASS. 동일한 패키지 테스트 6/6. |
+| iOS 기기 타깃 | iOS 27.0 SDK, `generic/platform=iOS`, 서명 비활성 | PASS. `file`에서 `arm64` Mach-O 오브젝트 확인. |
+| Intel 대상 교차 빌드 | macOS 27.0 SDK, `generic/platform=macOS`, `ARCHS=x86_64` | PASS. `file`에서 `x86_64` Mach-O 오브젝트 확인. |
+| 문서 및 링크 | 두 체크아웃의 상대 경로·제목 앵커, 저장소 간 대상 파일·커밋 확인 및 `git diff --check` | PASS. workspace 변경은 Markdown으로 한정했다. |
+| 앱·통합·실기기 | 앱 타깃 및 네트워크 연동은 후속 범위 | NOT RUN. 카메라·Wi-Fi·TLS·Keychain, 실기기·최소 OS·Intel Mac 네이티브 실행은 이번 검증에 포함되지 않았다. |
+
+첫 다중 대상 실행에서 iPad의 6개 통과는 XCTest 로그에서 기기별로 확인했다. iPhone 17 Pro에서 재현하려면 tili의 `packages/SharedSwift`에서 아래 명령을 실행한다.
+
+```sh
+xcodebuild -scheme SharedSwift \
+  -destination 'platform=iOS Simulator,name=iPhone 17 Pro,OS=26.5' \
+  -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO -quiet test
+```

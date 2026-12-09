@@ -1,6 +1,6 @@
 # Codex 초기 구현 지시 (v0.1)
 
-이 문서는 Swift/SwiftUI와 로컬 네트워크를 사용하는 v0.1 최초 구현의 요구사항과 당시 순서를 보존한다. 초기 구현이 시작된 이후에는 [AGENTS](AGENTS.md)와 최신 사용자 요구사항을 적용하고, [STATUS](docs/STATUS.md)와 실제 코드·테스트 결과를 확인해 현재 작업을 이어간다. 아래 단계는 초기 계획의 기록이다. 현재 범위와 성공 기준은 [PROTOTYPE](docs/PROTOTYPE.md)를 따른다.
+이 문서는 Swift/SwiftUI와 로컬 네트워크를 사용하는 v0.1 최초 구현의 요구사항과 당시 순서를 보존한다. 초기 구현이 시작된 이후에는 [AGENTS](AGENTS.md)와 최신 사용자 요구사항을 적용하고, [STATUS](docs/STATUS.md)와 실제 코드·테스트 결과를 확인해 현재 작업을 이어간다. 아래 단계와 단일 저장소 제약은 초기 기록이다. 현재의 저장소 역할은 [D007](docs/DECISIONS.md#d007-프로젝트-이름과-저장소-분리)을 따른다. 현재 범위와 성공 기준은 [PROTOTYPE](docs/PROTOTYPE.md)를 따른다.
 
 ## 구현 범위
 - MacBook 한 대의 macOS 메뉴바 Agent 및 iPhone/iPad 단일 앱. Swift/SwiftUI. QR 페어링과 같은 Wi-Fi 기반 인증 연결만. 다른 컴퓨터 추가/전환 없음.
