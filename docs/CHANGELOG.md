@@ -11,3 +11,8 @@
 
 - 프로젝트 이름을 tili(틸리)로 확정하고 workspace에 공식 개발 지침, 상세 기획, 개발 진행 및 검증 기록을 모았다. 기존 코드와 Git 이력은 workspace에 보존했다. [D007](DECISIONS.md#d007-프로젝트-이름과-저장소-분리)
 - workspace의 원본 구현 [`1aa8ef9988583ed160a1587b184c5bff7b691b93`](https://github.com/NuGuUnGa/workspace/commit/1aa8ef9988583ed160a1587b184c5bff7b691b93)을 기준으로 공통 Swift 패키지, QR v1 스키마, 테스트와 fixture 및 `.gitignore`를 옮겼다. tili의 첫 커밋 [`bd6aa9b38ea7469e66094a20ca12665ccd462d84`](https://github.com/NuGuUnGa/tili/commit/bd6aa9b38ea7469e66094a20ca12665ccd462d84)을 푸시하고 원격 `main`의 SHA를 대조했다.
+
+## 2026-12-09 GitHub 운영 변경 제안
+
+- 공식 개발 규칙에 Issue·PR 기반 작업 절차를 추가하고 두 저장소의 CI 구성을 제안했다. 병합 여부와 실제 CI 결과는 PR에서 확인한다. [workspace Issue #1](https://github.com/NuGuUnGa/workspace/issues/1), [tili PR #14](https://github.com/NuGuUnGa/tili/pull/14)
+- v0.1 프로토타입 개발 Issue를 마일스톤에 등록했다. [v0.1 Prototype](https://github.com/NuGuUnGa/tili/milestone/1)

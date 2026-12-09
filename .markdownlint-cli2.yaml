@@ -1,0 +1,4 @@
+config:
+  # Existing Korean prose and wide requirements tables are kept readable as written.
+  MD013: false
+  MD060: false
