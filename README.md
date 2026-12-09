@@ -3,7 +3,26 @@
 남는 휴대폰과 태블릿을 컴퓨터의 무선 제어 패널, 실시간 개발 모니터, 감성 디스플레이로 활용하는 프로젝트. 정식 이름과 라이선스는 미정이다.
 
 ## 현재 목표: v0.1
-MacBook 한 대와 iPhone/iPad를 같은 Wi-Fi에서 QR로 연결하고 실제 시스템 정보, 음량 제어, Codex, GitHub, 미디어 및 기본 위젯을 검증한다. 최종 UI는 프로젝트 소유자가 직접 디자인한다. 현재 [공식 비공개 Monorepo](https://github.com/NuGuUnGa/workspace)는 문서만 포함하며 코드 및 테스트는 아직 작성·실행되지 않았다.
+MacBook 한 대와 iPhone/iPad를 같은 Wi-Fi에서 QR로 연결하고 실제 시스템 정보, 음량 제어, Codex, GitHub, 미디어 및 기본 위젯을 검증한다. 최종 UI는 프로젝트 소유자가 직접 디자인한다. 공식 비공개 Monorepo는 [NuGuUnGa/workspace](https://github.com/NuGuUnGa/workspace)다. 현재 첫 구현인 공통 Swift 패키지가 QR 데이터 검증 및 일회용 페어링 비밀의 수명 주기를 처리한다. macOS Agent와 iOS/iPadOS 앱은 구현 전이다.
+
+## 현재 코드 빌드 및 테스트
+
+Xcode를 선택한 Mac에서 저장소 루트 기준으로 실행한다.
+
+```sh
+xcode-select -p
+xcrun swift test --package-path packages/SharedSwift
+cd packages/SharedSwift
+xcodebuild -list
+xcodebuild -scheme SharedSwift -showdestinations
+xcodebuild -scheme SharedSwift \
+  -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.0' \
+  -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO test
+```
+
+설치된 시뮬레이터가 다르면 `-showdestinations`에 표시된 이름과 OS를 사용한다. 앱 설치·실행과 카메라 페어링 절차는 앱 타깃이 추가되면 문서화한다. 개발 환경과 재현 명령은 [DEVELOPMENT](docs/DEVELOPMENT.md), 검증 범위는 [TEST_REPORT](docs/TEST_REPORT.md)를 참고한다.
+
+## 프로젝트 문서
 
 | 문서 | 내용 |
 |---|---|

@@ -10,3 +10,7 @@
 - 로그에는 요청 ID, 결과 코드, 시간 등 필요한 최소 정보만 저장한다. 작업 내용/경로/토큰 등 민감정보는 최소화하고 마스킹한다.
 - 향후 종료·재시작·Codex 승인 같은 민감 동작은 별도 명시적 확인. 원격 신규 Codex 프롬프트는 지원하지 않는다.
 - 향후 업데이트 파일은 게시자 서명 및 무결성을 검증한다. 플러그인 권한 및 공유 프리셋의 개인정보 제거는 별도 설계한다.
+
+## 첫 구현의 적용 범위
+
+공통 코드에서 플랫폼 난수, 단일 활성 발급, 단조 시계 기반 만료, 실패 횟수 제한, 원자적 단일 사용을 검증했다. 활성 발급의 비교에는 HMAC 검증값을 사용한다. 네트워크에서 QR 비밀을 받기 전에 서버 신원 확인과 연결 단위 요청 제한을 구현해야 한다. TLS, Keychain 보관, 장기 자격 증명 및 철회는 후속 구현 항목이다. [SecRandomCopyBytes](https://developer.apple.com/documentation/security/secrandomcopybytes(_:_:_:)), [CryptoKit HMAC](https://developer.apple.com/documentation/cryptokit/hmac)

@@ -9,6 +9,11 @@
 - 네트워크가 바뀌면 재탐색은 추후 Bonjour 지원 또는 새 QR 페어링으로 처리할 수 있다. v0.1은 고정된 저장 endpoint 재연결을 기본으로 하고 한계를 기록한다.
 - 실제 값/권한 부족/미지원/오프라인/오래된 데이터를 구분한다.
 
+## 현재 구현
+
+- `packages/SharedSwift`는 QR JSON 코덱과 일회용 비밀 검증을 제공한다. `shared/protocol`에 QR 스키마, 패키지 테스트 리소스에 테스트 전용 fixture를 둔다.
+- 전송 계층은 Network.framework의 TLS 및 WebSocket 조합을 우선 검증한다. Mac 서버와 iOS 클라이언트, 인증서 발급·보관·검증의 통합 검증이 다음 단계다. [NWProtocolTLS](https://developer.apple.com/documentation/network/nwprotocoltls), [NWProtocolWebSocket](https://developer.apple.com/documentation/network/nwprotocolwebsocket)
+
 ## 통신 계약 (제안)
 공통 envelope: protocolVersion, messageId, requestId(응답 시 연계), deviceId, timestamp, type, payload, error. 메시지는 handshake, pair.request/result, auth, capabilities, telemetry.subscribe/snapshot/update, action.execute/result, integration.snapshot, ping/pong, error 등으로 구성한다. 입력 유효성 검사, 최대 메시지 크기, 타임아웃 및 중복 실행 방지. 재연결 시 최신 snapshot 요청. 시스템 값은 필요한 동안만 적정 주기로 구독하고 외부 API는 별도 캐시/수동 새로고침을 제공한다.
 
