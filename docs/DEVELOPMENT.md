@@ -8,6 +8,12 @@
 - QR 표시·스캔 구현 후 Mac 앱에서 QR을 열고 iOS 앱에서 스캔하는 설치·실행 절차를 README에 추가한다. 로컬 네트워크와 카메라 권한 절차도 함께 기록한다.
 - iOS 실기기 설치는 Xcode 서명 및 프로비저닝 필요. 무료 Personal Team의 프로비저닝은 7일 후 만료된다. GitHub에 소스를 공개해도 제약은 사라지지 않는다.
 
+## Git 및 CI
+
+- 저장소별 로컬 Git에 `pull.ff=only`와 `fetch.prune=true`를 설정한다. 브랜치·커밋·PR 절차는 [AGENTS](../AGENTS.md)와 조직 설정 가이드를 따른다.
+- workspace CI는 Markdown 스타일, 상대 경로와 Markdown 제목 앵커 및 외부 HTTP 대상의 응답을 확인한다. 일시적인 네트워크 오류, 서버 오류, 접근 제한 및 rate limit은 경고로 기록한다.
+- tili CI는 macOS 러너에서 `packages/SharedSwift`를 빌드하고 테스트한다. 시뮬레이터와 실기기 실행은 아래 검증 절차를 따른다.
+
 ## 공통 패키지 실행
 
 Xcode를 선택한 Mac에서 tili 체크아웃의 루트를 기준으로 실행한다.
