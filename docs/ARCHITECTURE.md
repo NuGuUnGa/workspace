@@ -7,6 +7,11 @@
 - `packages/SharedSwift`는 앱 간에 공유할 QR JSON 코덱, 페어링 오류 타입과 일회용 비밀 검증을 제공한다. [QR v1 규격](PROTOCOL.md#구현된-qr-v1)
 - `shared/protocol`에 QR JSON Schema를, 패키지 테스트 리소스에 fixture를 둔다. 현재 동작은 공통 패키지 내부에서 검증했다. [TEST_REPORT](TEST_REPORT.md)
 
+## Issue #3 작업 브랜치
+
+- `packages/SharedSwift`의 `LocalWSSServer`와 `PinnedWSSClient`가 Network.framework로 전송을 구성한다. macOS Agent 메뉴와 iOS/iPadOS 화면은 공개 연결 상태를 표시한다.
+- `LocalWSSEndpoint`는 기존 `PairingOffer`에서 호스트·포트·지문만 추출한다. 일회용 발급·검증 모듈과 QR v1 스키마를 유지한다. [PROTOCOL](PROTOCOL.md#issue-3-전송-구현)
+
 ## 확정된 v0.1 구조와 미구현 항목
 
 | 구성 요소 | 책임 |
