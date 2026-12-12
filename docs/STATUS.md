@@ -10,7 +10,7 @@ v0.1 기능 검증용 프로토타입. 성공 기준은 [PROTOTYPE](PROTOTYPE.md
 
 ## 현재 구현 상태
 
-공통 Swift 패키지의 QR v1과 로컬 일회용 인증 로직을 두 앱의 기본 타깃에 연결했다. 앱은 공통 패키지에서 QR 규격 버전을 읽는다. 공통 패키지는 공식 개발 저장소인 [NuGuUnGa/tili](https://github.com/NuGuUnGa/tili)에서 관리한다. [ARCHITECTURE](ARCHITECTURE.md), [PROTOCOL](PROTOCOL.md)
+공통 Swift 패키지에 QR v1과 로컬 일회용 인증 로직을 구현했다. 두 앱의 기본 타깃은 공통 패키지에서 QR 규격 버전을 읽는다. 공통 패키지는 공식 개발 저장소인 [NuGuUnGa/tili](https://github.com/NuGuUnGa/tili)에서 관리한다. [ARCHITECTURE](ARCHITECTURE.md), [PROTOCOL](PROTOCOL.md)
 
 ## 완료된 기능
 
