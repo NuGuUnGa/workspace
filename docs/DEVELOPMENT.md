@@ -1,10 +1,11 @@
 # Development
 
 ## 시작 전
+
 - 현재 Mac CPU 아키텍처, macOS, Xcode/Swift 버전, iOS SDK 및 Simulator, 실제 iPhone/iPad OS를 확인한다. Intel Mac을 포함한 실제 개발 환경 호환성을 확인하고 최소 지원 버전을 기록한다.
 - [NuGuUnGa/workspace](https://github.com/NuGuUnGa/workspace)와 [NuGuUnGa/tili](https://github.com/NuGuUnGa/tili)는 별도 디렉터리에 체크아웃한다. 두 저장소의 동기화와 문서 우선순위는 workspace의 [AGENTS](../AGENTS.md)를 따른다.
 - 초기 빌드는 Xcode 기반. 실제 scheme 및 빌드/실행 방법을 README에 갱신한다. 기본 한국어/영어 로컬라이제이션 구조를 마련한다.
-- 앱 타깃 구현 후 Mac 앱에서 QR을 열고 iOS 앱에서 스캔하는 설치·실행 절차를 README에 추가한다. 로컬 네트워크와 카메라 권한 절차도 함께 기록한다.
+- QR 표시·스캔 구현 후 Mac 앱에서 QR을 열고 iOS 앱에서 스캔하는 설치·실행 절차를 README에 추가한다. 로컬 네트워크와 카메라 권한 절차도 함께 기록한다.
 - iOS 실기기 설치는 Xcode 서명 및 프로비저닝 필요. 무료 Personal Team의 프로비저닝은 7일 후 만료된다. GitHub에 소스를 공개해도 제약은 사라지지 않는다.
 
 ## 공통 패키지 실행
@@ -37,10 +38,35 @@ iPhone·iPad 시뮬레이터, iOS 기기 타깃 및 Intel 교차 빌드 재현 �
 
 확인 명령은 `uname -m`, `sw_vers`, `xcodebuild -version`, `xcrun swift --version`, `xcodebuild -showsdks`, `xcrun simctl list runtimes`, `xcrun devicectl list devices`, `security find-identity -v -p codesigning`이다. 서명 식별자와 기기 식별자는 저장소에 기록하지 않는다.
 
+## Issue #2 앱 타깃 빌드 및 실행
+
+아래 명령은 [tili PR #15](https://github.com/NuGuUnGa/tili/pull/15)의 작업 브랜치에서 검증했다. 체크아웃의 루트에서 Xcode로 `Tili.xcodeproj`를 열고, `TiliAgent`는 **My Mac**, `Tili`는 iPhone 또는 iPad 시뮬레이터를 선택해 실행한다. Mac Agent는 메뉴바의 데스크톱 아이콘에서 접근한다.
+
+```sh
+xcodebuild -project Tili.xcodeproj -list
+xcodebuild -project Tili.xcodeproj -scheme TiliAgent \
+  -destination 'generic/platform=macOS' -derivedDataPath DerivedData/macos \
+  CODE_SIGNING_ALLOWED=NO build
+xcodebuild -project Tili.xcodeproj -scheme Tili \
+  -destination 'generic/platform=iOS Simulator' -derivedDataPath DerivedData/ios \
+  CODE_SIGNING_ALLOWED=NO build
+open DerivedData/macos/Build/Products/Debug/TiliAgent.app
+```
+
+CLI로 모바일 앱을 실행할 때는 아래 `<simulator-id>`를 `xcrun simctl list devices booted`에 표시된 대상으로 바꾼다. 시뮬레이터가 두 대 이상이면 실행할 기기를 각각 지정한다.
+
+```sh
+xcrun simctl install '<simulator-id>' DerivedData/ios/Build/Products/Debug-iphonesimulator/Tili.app
+xcrun simctl launch '<simulator-id>' com.nuguunga.tili
+```
+
+타깃 배포 설정은 공통 패키지의 macOS 14와 iOS/iPadOS 17을 따른다. 해당 최소 OS에서의 실행은 검증 전이다.
+
 ## 개발 결과 기록
 
 실제 앱 scheme 및 실행 명령은 tili README에, 환경별 검증 결과는 workspace의 [TEST_REPORT](TEST_REPORT.md)에 기록한다. 다음 작업과 제약은 [STATUS](STATUS.md)와 [KNOWN_ISSUES](KNOWN_ISSUES.md)를 참고한다. 개발 완료 및 문서 갱신 절차는 [AGENTS](../AGENTS.md)를 따른다. 빌드 산출물과 개인 서명 설정은 커밋에서 제외한다.
 
 ## 참고 자료
+
 - [Apple Developer 계정 및 Personal Team](https://developer.apple.com/help/account/basics/about-your-developer-account/)
 - [Apple 로컬 네트워크 개인정보 보호](https://developer.apple.com/documentation/Technotes/tn3179-understanding-local-network-privacy)

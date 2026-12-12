@@ -6,11 +6,15 @@ v0.1 기능 검증용 프로토타입. 성공 기준은 [PROTOTYPE](PROTOTYPE.md
 
 ## 마지막 갱신 날짜
 
-2026-12-09
+2026-12-12
 
 ## 현재 구현 상태
 
 실행 가능한 제품 앱에 앞서 공통 Swift 패키지의 QR v1과 로컬 일회용 인증 로직을 구현했다. 공통 패키지는 공식 개발 저장소인 [NuGuUnGa/tili](https://github.com/NuGuUnGa/tili)에서 관리한다. [ARCHITECTURE](ARCHITECTURE.md), [PROTOCOL](PROTOCOL.md)
+
+### 리뷰 중인 Issue #2
+
+작업 브랜치에서 `TiliAgent`와 `Tili` 타깃을 빌드·실행했고, 두 앱이 기존 `SharedSwift`의 QR 규격을 사용한다. macOS Agent는 실행 완료를 확인했고 iPhone·iPad 시뮬레이터에서는 시작 화면을 확인했다. 코드 PR은 main 병합 전이며, 검증 범위는 [TEST_REPORT](TEST_REPORT.md#2026-12-12-issue-2-앱-타깃-검증)에 기록했다. [tili Issue #2](https://github.com/NuGuUnGa/tili/issues/2), [tili PR #15](https://github.com/NuGuUnGa/tili/pull/15)
 
 ## 완료된 기능
 

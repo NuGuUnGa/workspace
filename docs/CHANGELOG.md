@@ -1,5 +1,9 @@
 # 변경 이력
 
+## 2026-12-12 앱 타깃 구성 제안
+
+- macOS 메뉴바 Agent 및 iOS/iPadOS SwiftUI 타깃이 로컬 SharedSwift를 사용하도록 구성했다. 두 scheme의 빌드와 Mac·iPhone/iPad 시뮬레이터 실행을 확인했다. 코드와 문서는 PR 리뷰 중이다. [tili PR #15](https://github.com/NuGuUnGa/tili/pull/15), [TEST_REPORT](TEST_REPORT.md#2026-12-12-issue-2-앱-타깃-검증)
+
 ## 개발 중인 v0.1
 
 - 공식 Monorepo에 프로젝트 기획과 검증·결정·진행 기록을 위한 문서를 추가했다.
