@@ -23,10 +23,13 @@
 
 ## 작업 시작
 
+[조직 기여 가이드][contributing]와 [GitHub 공통 설정 가이드][github-setup]를 따른다.
+
 1. 작업이나 Codex 대화를 시작할 때 두 저장소의 공식 원격 주소, 현재 브랜치, 추적 브랜치와 작업 트리를 확인한다.
 2. 두 공식 원격에서 변경을 가져와 현재 브랜치와 비교한다. 기존 사용자 변경을 보존하며 안전하게 동기화한다. 분기나 충돌이 있으면 변경과 이력을 확인하고 안전한 작업부터 진행한다. 접근이 실패하면 원인과 영향을 기록하고, 최신 기획 확인이 필요한 주요 요구사항 또는 아키텍처 변경은 보류한다.
 3. workspace의 최신 AGENTS.md, [README](README.md), [STATUS](docs/STATUS.md), [DECISIONS](docs/DECISIONS.md), [KNOWN_ISSUES](docs/KNOWN_ISSUES.md)를 읽는다. 작업에 맞춰 PROTOTYPE, VISION, ROADMAP, DEVELOPMENT, ARCHITECTURE, PROTOCOL, SECURITY, TEST_PLAN 및 TEST_REPORT를 읽는다.
 4. tili의 실제 코드와 실행 증거를 문서와 대조해 작업 범위를 정한다. 완료된 기능은 재사용하고 요청과 관련된 미완료·회귀 부분부터 진행한다.
+5. 기존 Issue와 PR을 확인한다. 변경을 추적하는 Issue를 찾거나 만든 뒤 최신 `origin/main`에서 Issue 번호가 포함된 작업 브랜치를 만든다.
 
 ## 개발 원칙
 
@@ -36,12 +39,19 @@
 - 공식 API와 설치된 SDK·프로토콜을 확인한다. 가짜 데이터는 명시적 데모와 테스트에서만 쓰고, 실제로 확인한 상태만 실시간 또는 성공으로 표시한다.
 - 신규 의존성, 큰 기술 변경, 추가 비용, 외부 계정 인증, 시스템 권한 승인, 원격 저장소 생성, 저장소 공개 범위 변경 또는 공개 배포가 필요하면 사용자 확인을 받는다.
 
-## 작업 완료
+## 변경 및 작업 완료
 
-1. 실제 변경 범위와 민감정보 포함 여부를 확인한다. 관련 빌드와 테스트를 실행하고 구현 여부와 실제 검증 범위를 구분한다. 문서는 링크, 사실, 범위, 재현 절차를 검증한다. 적용되지 않거나 실행이 차단된 항목은 이유를 기록한다.
-2. tili의 작업 범위에 해당하는 코드 변경을 커밋하고 공식 원격에 푸시한 뒤 원격 참조와 커밋 SHA를 대조한다. 푸시가 실패하면 실제 오류와 원격 미반영 상태를 기록한다.
-3. workspace에서 STATUS, DECISIONS, KNOWN_ISSUES, TEST_REPORT 및 설치·실행 문서를 관련 결과에 맞춰 갱신한다. [CHANGELOG](docs/CHANGELOG.md)에 관련 tili 커밋 SHA 또는 링크와 실제 원격 반영 상태를 기록한다.
-4. workspace 문서 변경을 별도 커밋으로 푸시하고 원격 참조와 커밋 SHA를 대조한다. 문서 전용 변경은 workspace에만 커밋한다. 일반 커밋과 푸시는 별도 승인을 반복해서 요청하지 않는다. 단순 질문이나 변경 없는 작업에서는 빈 커밋을 만들지 않는다.
-5. 두 저장소의 원격 반영 여부, 작업 결과, 검증 범위, 남은 문제와 다음 단계를 보고한다.
+모든 변경은 **Issue → Branch → 구현 → Test → Commit → Push → PR → CI → Review → Merge** 순서로 진행한다.
+
+1. 변경 범위와 민감정보 포함 여부를 확인하고 관련 빌드·테스트를 실행한다. 문서의 링크, 사실, 범위와 재현 절차를 검증한다. 구현 여부와 실제 검증 범위를 구분하고 차단 사유를 기록한다.
+2. Conventional Commits 형식으로 해당 저장소의 변경을 커밋한다. 작업 브랜치만 푸시하고 원격 SHA를 대조한다. `main`을 대상으로 관련 Issue를 연결한 PR을 연다.
+3. 코드 PR과 관련 workspace 문서 PR을 서로 연결한다. CI·리뷰 결과와 검증 범위를 PR에 기록한다. 사용자 승인 후 Squash Merge로 반영한다.
+4. 관련 STATUS, DECISIONS, KNOWN_ISSUES, TEST_REPORT 및 설치·실행 문서는 workspace에서 갱신한다. CHANGELOG에 tili PR 또는 커밋과 원격 반영 상태를 기록한다. 코드가 `main`에 병합되기 전에는 구현 완료로 기록하지 않는다.
+5. 문서 전용 작업은 workspace PR로 관리한다. 단순 질문이나 변경이 없는 작업은 빈 커밋을 만들지 않는다. PR, CI, 병합 여부와 남은 작업을 보고한다.
+
+`main` 직접 푸시와 자동 병합을 금지한다. GitHub 필수 승인 수는 0명으로 유지하며 실제 병합에는 사용자 승인이 필요하다.
 
 강제 푸시, 기록 재작성, 브랜치·저장소 삭제, 기존 사용자 작업 삭제, 저장소 공개 범위 변경, 공개 Release 배포 및 라이선스 확정은 사용자 승인 후 수행한다. 인증 정보, 개인 키, API 토큰 및 개인 서명 설정은 두 저장소의 커밋에서 제외한다.
+
+[contributing]: https://github.com/NuGuUnGa/.github/blob/main/CONTRIBUTING.md
+[github-setup]: https://github.com/NuGuUnGa/.github/blob/main/docs/github-setup.md

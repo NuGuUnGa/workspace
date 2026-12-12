@@ -1,11 +1,18 @@
 # Development
 
 ## 시작 전
+
 - 현재 Mac CPU 아키텍처, macOS, Xcode/Swift 버전, iOS SDK 및 Simulator, 실제 iPhone/iPad OS를 확인한다. Intel Mac을 포함한 실제 개발 환경 호환성을 확인하고 최소 지원 버전을 기록한다.
 - [NuGuUnGa/workspace](https://github.com/NuGuUnGa/workspace)와 [NuGuUnGa/tili](https://github.com/NuGuUnGa/tili)는 별도 디렉터리에 체크아웃한다. 두 저장소의 동기화와 문서 우선순위는 workspace의 [AGENTS](../AGENTS.md)를 따른다.
 - 초기 빌드는 Xcode 기반. 실제 scheme 및 빌드/실행 방법을 README에 갱신한다. 기본 한국어/영어 로컬라이제이션 구조를 마련한다.
 - 앱 타깃 구현 후 Mac 앱에서 QR을 열고 iOS 앱에서 스캔하는 설치·실행 절차를 README에 추가한다. 로컬 네트워크와 카메라 권한 절차도 함께 기록한다.
 - iOS 실기기 설치는 Xcode 서명 및 프로비저닝 필요. 무료 Personal Team의 프로비저닝은 7일 후 만료된다. GitHub에 소스를 공개해도 제약은 사라지지 않는다.
+
+## Git 및 CI
+
+- 저장소별 로컬 Git에 `pull.ff=only`와 `fetch.prune=true`를 설정한다. 브랜치·커밋·PR 절차는 [AGENTS](../AGENTS.md)와 조직 설정 가이드를 따른다.
+- workspace CI는 Markdown 스타일, 상대 경로와 Markdown 제목 앵커 및 외부 HTTP 대상의 응답을 확인한다. 일시적인 네트워크 오류, 서버 오류, 접근 제한 및 rate limit은 경고로 기록한다.
+- tili CI는 macOS 러너에서 `packages/SharedSwift`를 빌드하고 테스트한다. 시뮬레이터와 실기기 실행은 아래 검증 절차를 따른다.
 
 ## 공통 패키지 실행
 
@@ -42,5 +49,6 @@ iPhone·iPad 시뮬레이터, iOS 기기 타깃 및 Intel 교차 빌드 재현 �
 실제 앱 scheme 및 실행 명령은 tili README에, 환경별 검증 결과는 workspace의 [TEST_REPORT](TEST_REPORT.md)에 기록한다. 다음 작업과 제약은 [STATUS](STATUS.md)와 [KNOWN_ISSUES](KNOWN_ISSUES.md)를 참고한다. 개발 완료 및 문서 갱신 절차는 [AGENTS](../AGENTS.md)를 따른다. 빌드 산출물과 개인 서명 설정은 커밋에서 제외한다.
 
 ## 참고 자료
+
 - [Apple Developer 계정 및 Personal Team](https://developer.apple.com/help/account/basics/about-your-developer-account/)
 - [Apple 로컬 네트워크 개인정보 보호](https://developer.apple.com/documentation/Technotes/tn3179-understanding-local-network-privacy)

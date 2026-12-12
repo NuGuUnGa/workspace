@@ -2,7 +2,7 @@
 
 ## 현재 마일스톤
 
-v0.1 기능 검증용 프로토타입. 성공 기준은 [PROTOTYPE](PROTOTYPE.md)를 따른다.
+v0.1 기능 검증용 프로토타입. 성공 기준은 [PROTOTYPE](PROTOTYPE.md)를 따른다. 구현 순서와 선행 작업은 [v0.1 Prototype 마일스톤](https://github.com/NuGuUnGa/tili/milestone/1)의 Issue에서 관리한다.
 
 ## 마지막 갱신 날짜
 
@@ -19,7 +19,7 @@ v0.1 기능 검증용 프로토타입. 성공 기준은 [PROTOTYPE](PROTOTYPE.md
 
 ## 진행 중인 기능
 
-현재 기능 구현 작업 항목은 없다. 저장소를 분리하고 기존 패키지를 이전했다. [CHANGELOG](CHANGELOG.md)
+현재 기능 구현 작업 항목은 없다. 두 저장소의 관리 설정과 CI 구성은 환경 설정 Issue 및 PR에서 추적한다. [workspace Issue #1](https://github.com/NuGuUnGa/workspace/issues/1), [tili PR #14](https://github.com/NuGuUnGa/tili/pull/14)
 
 ## 미구현 기능
 

@@ -22,12 +22,14 @@
 - AVFoundation 등 공식 스캔 API의 호환성, 인증서 발급·갱신 방법, 구체적인 메시지 이름과 envelope는 검토 중이다. [PROTOCOL](PROTOCOL.md)
 
 ## v0.1 연동 계획
+
 - Codex: 공식 App Server의 설치 버전 스키마 확인. `account/rateLimits/read`, `thread/list` 등 지원되는 읽기 API 사용. 새 App Server가 별개 Desktop/CLI 세션의 live 이벤트를 받는다고 가정하지 않는다. 추가 추론 요청 없이 검증. 계정 자격 증명 복사 금지.
 - GitHub: 공식 GraphQL `contributionsCollection.contributionCalendar` 및 REST/GraphQL의 읽기 전용 저장소 조회. 토큰의 실제 권한에 따른 결과를 표시하고 rate limit 준수.
 - 음악: Apple Music에서 공개적으로 지원되는 AppleScript/자동화 등으로 검증. 비공개 시스템 프레임워크에 의존하지 않는다. Automation 권한이 필요한 경우 안내. 앱/단축키 실행은 등록된 타입만 허용.
 
 ## tili 저장소 구조 (목표)
-```
+
+```text
 apps/ios/
 apps/macos-agent/
 packages/SharedSwift/
@@ -41,6 +43,7 @@ tests/fixtures/
 AGENTS.md
 README.md
 ```
+
 상세 명세와 진행 기록은 [NuGuUnGa/workspace](https://github.com/NuGuUnGa/workspace)에서 관리한다. Android·Windows 디렉터리와 플러그인 SDK는 해당 마일스톤에 추가한다. 빈 스캐폴딩을 불필요하게 생성하지 않는다.
 
 ## 장기 개발 범위
@@ -48,7 +51,8 @@ README.md
 Android·Windows, 다중 컴퓨터 및 등록 기기 자동 발견 등은 [VISION](VISION.md)과 [ROADMAP](ROADMAP.md)을 따른다. v0.1 재연결은 저장된 endpoint를 사용한다. 네트워크 변경 후 자동 탐색은 Bonjour 등 후속 방식을 검토한다.
 
 ## 공식 참고 자료
-- https://learn.chatgpt.com/docs/app-server
-- https://github.com/openai/codex/blob/main/codex-rs/app-server/README.md
-- https://docs.github.com/en/graphql/reference/users
-- https://developer.apple.com/documentation/Technotes/tn3179-understanding-local-network-privacy
+
+- <https://learn.chatgpt.com/docs/app-server>
+- <https://github.com/openai/codex/blob/main/codex-rs/app-server/README.md>
+- <https://docs.github.com/en/graphql/reference/users>
+- <https://developer.apple.com/documentation/Technotes/tn3179-understanding-local-network-privacy>
