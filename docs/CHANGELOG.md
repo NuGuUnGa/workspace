@@ -1,8 +1,8 @@
 # 변경 이력
 
-## 2026-12-12 앱 타깃 구성 제안
+## 2026-12-12 앱 타깃 병합
 
-- macOS 메뉴바 Agent 및 iOS/iPadOS SwiftUI 타깃이 로컬 SharedSwift를 사용하도록 구성했다. 두 scheme의 빌드와 Mac·iPhone/iPad 시뮬레이터 실행을 확인했다. 코드와 문서는 PR 리뷰 중이다. [tili PR #15](https://github.com/NuGuUnGa/tili/pull/15), [TEST_REPORT](TEST_REPORT.md#2026-12-12-issue-2-앱-타깃-검증)
+- macOS 메뉴바 Agent 및 iOS/iPadOS SwiftUI 타깃이 로컬 SharedSwift를 사용하도록 구성했다. 두 scheme의 빌드와 Mac·iPhone/iPad 시뮬레이터 실행을 확인했다. tili `main` 병합 후 CI가 통과했다. [tili PR #15](https://github.com/NuGuUnGa/tili/pull/15), [병합 커밋 `5c5ab89`](https://github.com/NuGuUnGa/tili/commit/5c5ab89cb419531dafb5960615d27ee88743d720), [TEST_REPORT](TEST_REPORT.md#2026-12-12-issue-2-앱-타깃-검증)
 
 ## 개발 중인 v0.1
 

@@ -78,7 +78,7 @@ xcodebuild -scheme SharedSwift \
 
 ## 2026-12-12 Issue 2 앱 타깃 검증
 
-검증 환경은 Apple Silicon `arm64`, macOS 27.2.1, Xcode 27.0, Swift 6.4 및 macOS·iOS Simulator 27.0 SDK다. 코드는 main 병합 전이며, 명령은 [DEVELOPMENT](DEVELOPMENT.md#issue-2-앱-타깃-빌드-및-실행)에 있다. [tili PR #15](https://github.com/NuGuUnGa/tili/pull/15)
+검증 환경은 Apple Silicon `arm64`, macOS 27.2.1, Xcode 27.0, Swift 6.4 및 macOS·iOS Simulator 27.0 SDK다. 로컬 검증은 PR 브랜치에서 수행했고 해당 소스 트리가 tili `main`에 병합됐다. 재현 명령은 [DEVELOPMENT](DEVELOPMENT.md#issue-2-앱-타깃-빌드-및-실행)에 있다. [tili PR #15](https://github.com/NuGuUnGa/tili/pull/15)
 
 | 항목 | 실제 검증 | 결과 |
 |---|---|---|
@@ -87,4 +87,5 @@ xcodebuild -scheme SharedSwift \
 | iPhone 실행 | iPhone 17 Pro, iOS 26.5에서 `simctl install/launch`로 실행하고 영어 시작 화면에서 QR 규격 v1을 확인했다. | PASS |
 | iPad 실행 | iPad Pro 13-inch (M5), iOS 26.5에서 동일한 앱을 실행하고 한국어 시작 화면에서 QR 규격 v1을 확인했다. | PASS |
 | SharedSwift 회귀 | `xcrun swift test --package-path packages/SharedSwift`를 실행했다. | PASS, 6/6 |
+| tili main CI | 병합 커밋 `5c5ab89`의 SharedSwift 빌드·테스트와 두 앱 타깃 빌드. [GitHub Actions](https://github.com/NuGuUnGa/tili/actions/runs/48940910217) | PASS |
 | 검증 제외 | Mac 메뉴 항목 조작, Intel Mac과 최소 OS에서의 앱 실행, iOS 실기기 서명·설치, 네트워크·QR 스캔·세션 통합. | NOT RUN |

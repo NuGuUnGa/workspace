@@ -12,7 +12,7 @@
 
 - 저장소별 로컬 Git에 `pull.ff=only`와 `fetch.prune=true`를 설정한다. 브랜치·커밋·PR 절차는 [AGENTS](../AGENTS.md)와 조직 설정 가이드를 따른다.
 - workspace CI는 Markdown 스타일, 상대 경로와 Markdown 제목 앵커 및 외부 HTTP 대상의 응답을 확인한다. 일시적인 네트워크 오류, 서버 오류, 접근 제한 및 rate limit은 경고로 기록한다.
-- tili CI는 macOS 러너에서 `packages/SharedSwift`를 빌드하고 테스트한다. 시뮬레이터와 실기기 실행은 아래 검증 절차를 따른다.
+- tili CI는 macOS 러너에서 `packages/SharedSwift`를 빌드하고 테스트하며 두 앱 타깃을 빌드한다. 앱 실행은 아래 검증 절차를 따른다.
 
 ## 공통 패키지 실행
 
@@ -46,7 +46,7 @@ iPhone·iPad 시뮬레이터, iOS 기기 타깃 및 Intel 교차 빌드 재현 �
 
 ## Issue #2 앱 타깃 빌드 및 실행
 
-아래 명령은 [tili PR #15](https://github.com/NuGuUnGa/tili/pull/15)의 작업 브랜치에서 검증했다. 체크아웃의 루트에서 Xcode로 `Tili.xcodeproj`를 열고, `TiliAgent`는 **My Mac**, `Tili`는 iPhone 또는 iPad 시뮬레이터를 선택해 실행한다. Mac Agent는 메뉴바의 데스크톱 아이콘에서 접근한다.
+아래 명령은 [tili PR #15](https://github.com/NuGuUnGa/tili/pull/15)에서 검증했고 두 앱 타깃은 tili `main`에 병합됐다. 체크아웃의 루트에서 Xcode로 `Tili.xcodeproj`를 열고, `TiliAgent`는 **My Mac**, `Tili`는 iPhone 또는 iPad 시뮬레이터를 선택해 실행한다. Mac Agent는 메뉴바의 데스크톱 아이콘에서 접근한다.
 
 ```sh
 xcodebuild -project Tili.xcodeproj -list

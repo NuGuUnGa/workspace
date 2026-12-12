@@ -13,7 +13,7 @@
 
 MacBook 한 대와 iPhone/iPad를 같은 Wi-Fi에서 QR로 연결하고 실제 시스템 정보, 음량 제어, Codex, GitHub, 미디어 및 기본 위젯을 검증한다. 최종 UI/UX와 브랜드 디자인은 프로젝트 소유자가 제작한다.
 
-공통 Swift 패키지는 QR 데이터 검증과 일회용 페어링 비밀의 수명 주기를 처리한다. macOS Agent, iOS/iPadOS 앱 및 실제 Wi-Fi 페어링은 구현 전이다. [STATUS](docs/STATUS.md)
+공통 Swift 패키지는 QR 데이터 검증과 일회용 페어링 비밀의 수명 주기를 처리한다. macOS 메뉴바 Agent와 iOS/iPadOS 앱의 기본 타깃을 구성했다. 실제 Wi-Fi 페어링은 구현 전이다. [STATUS](docs/STATUS.md)
 
 공통 패키지의 빌드·테스트는 tili 체크아웃에서 실행한다. [tili README](https://github.com/NuGuUnGa/tili/blob/main/README.md), [DEVELOPMENT](docs/DEVELOPMENT.md), [TEST_REPORT](docs/TEST_REPORT.md)
 
