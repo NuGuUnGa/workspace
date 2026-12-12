@@ -70,7 +70,7 @@ xcrun simctl launch '<simulator-id>' com.nuguunga.tili
 
 ## Issue #3 로컬 WSS 확인
 
-코드 PR의 Debug 빌드에서 Agent 메뉴로 로컬 WSS 서버를 시작하고 **전송 검증 인수 복사**를 선택한다. 복사된 인수는 주소·포트·리프 지문이다. iPhone 또는 iPad 시뮬레이터에 Tili를 설치한 뒤 실행한다.
+TLS 신원 생성 API를 제공하는 Xcode 26.3 이상을 사용한다. tili CI는 동일한 macOS 15 러너에서 Xcode 26.3을 선택한다. 코드 PR의 Debug 빌드에서 Agent 메뉴로 로컬 WSS 서버를 시작하고 **전송 검증 인수 복사**를 선택한다. 복사된 인수는 주소·포트·리프 지문이다. iPhone 또는 iPad 시뮬레이터에 Tili를 설치한 뒤 실행한다.
 
 ```sh
 xcrun simctl launch '<simulator-id>' com.nuguunga.tili \
