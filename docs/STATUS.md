@@ -22,7 +22,7 @@ v0.1 기능 검증용 프로토타입. 성공 기준은 [PROTOTYPE](PROTOTYPE.md
 
 ## 진행 중인 기능
 
-Issue #3이 종료됐다. 현재 진행 중인 구현은 없다.
+Issue #3은 종료됐다. Issue #4의 QR 표시·스캔·일회용 인증을 작업 브랜치에서 구현하고 로컬 TCP/TLS 경로를 검증했다. [코드 PR #17](https://github.com/NuGuUnGa/tili/pull/17) · [검증 결과](TEST_REPORT.md#2026-12-13-issue-4-qr-페어링-검증)
 
 ## 미구현 기능
 

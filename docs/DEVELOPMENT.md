@@ -80,6 +80,12 @@ xcrun swift test --package-path packages/SharedSwift
 
 올바른 지문은 **페어링 준비 완료**, 다른 지문은 **Mac의 신원을 확인할 수 없음**으로 표시한다. 서버를 재시작한 경우 새 인수를 복사한다. 실제 기기는 동일 Wi-Fi 접속 및 앱의 로컬 네트워크 권한이 필요하다. [검증 결과](TEST_REPORT.md#2026-12-12-issue-3-wss-검증)
 
+## Issue #4 QR 페어링 검증
+
+[코드 PR #17](https://github.com/NuGuUnGa/tili/pull/17)의 앱에서 Agent 메뉴의 **로컬 WSS 서버 시작**, **QR 페어링 시작**을 차례로 선택한다. 같은 Wi-Fi의 iPhone/iPad에서 **페어링 QR 스캔**을 선택하고 카메라·로컬 네트워크 접근을 허용한 뒤 화면의 QR을 스캔한다. **페어링 인증 완료**는 일회용 QR 소비가 성공했음을 표시한다.
+
+통합 테스트는 tili 루트에서 `xcrun swift test --package-path packages/SharedSwift`로 실행한다. 실제 권한 거부를 검증하려면 실기기에서 카메라와 로컬 네트워크 권한을 각각 거부한 후 오류 문구와 설정 경로를 확인한다. [검증 결과](TEST_REPORT.md#2026-12-13-issue-4-qr-페어링-검증)
+
 ## 개발 결과 기록
 
 실제 앱 scheme 및 실행 명령은 tili README에, 환경별 검증 결과는 workspace의 [TEST_REPORT](TEST_REPORT.md)에 기록한다. 다음 작업과 제약은 [STATUS](STATUS.md)와 [KNOWN_ISSUES](KNOWN_ISSUES.md)를 참고한다. 개발 완료 및 문서 갱신 절차는 [AGENTS](../AGENTS.md)를 따른다. 빌드 산출물과 개인 서명 설정은 커밋에서 제외한다.

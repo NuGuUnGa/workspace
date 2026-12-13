@@ -13,6 +13,7 @@
 | D007 | 2026-12-09 | 프로젝트 이름은 tili(틸리)다. workspace는 기획·개발 관리, tili는 애플리케이션 개발을 맡는다. | 소유자가 프로젝트 이름과 각 저장소의 역할을 확정했다. | 프로젝트 식별, Git 운영과 문서 관리 | [AGENTS](../AGENTS.md), [CHANGELOG](CHANGELOG.md), [이전 근거](#d007-프로젝트-이름과-저장소-분리) | 유효 |
 | D008 | 2026-12-09 | 변경은 Issue와 작업 브랜치, PR, CI, 리뷰 및 사용자 승인 후 Squash Merge로 진행한다. | 두 저장소의 작업과 검증 근거를 연결한다. | GitHub 운영 | [AGENTS](../AGENTS.md), [조직 공통 설정](https://github.com/NuGuUnGa/.github/blob/main/docs/github-setup.md) | 확정 |
 | D009 | 2026-12-12 | Issue #3에서 Network.framework의 TLS 1.3과 WebSocket, QR v1 DER 지문을 사용하는 로컬 전송을 채택한다. | 기존 최소 OS 및 QR 계약을 유지한다. | 연결, 주소 범위, 인증서 수명 | [PROTOCOL](PROTOCOL.md#issue-3-전송-구현), [SECURITY](SECURITY.md#issue-3-tls-신원-정책) | tili main 병합 완료. [`f151ecd`](https://github.com/NuGuUnGa/tili/commit/f151ecd284bfaef0308b47a5dda49696dfef0bc3) |
+| D010 | 2026-12-13 | 검증된 WSS에서 연결당 QR 인증 요청 하나를 받고 결과를 반환한다. | QR 소비를 별도 세션 발급과 분리한다. | Issue #4 메시지·인증 범위 | [PROTOCOL](PROTOCOL.md#issue-4-페어링-메시지) | [코드 PR #17](https://github.com/NuGuUnGa/tili/pull/17) 리뷰 중 |
 
 ## D007 프로젝트 이름과 저장소 분리
 
