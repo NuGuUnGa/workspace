@@ -2,7 +2,13 @@
 
 ## 구현된 보안 기능
 
-공통 Swift 패키지는 플랫폼 난수로 32바이트 QR 비밀을 생성하고, 활성 발급의 HMAC 검증값을 비교에 사용한다. 단일 활성 발급, 취소, 단조 시계 만료, 현재 발급의 잘못된 비밀 제출 제한 및 원자적 단일 사용을 구현했다. QR 코덱은 지문의 문자열 형식을 검사한다. 실제 TLS 인증서 대조 및 네트워크 요청 제한은 아래의 미구현 요구사항이다. [PROTOCOL](PROTOCOL.md), [TEST_REPORT](TEST_REPORT.md), [SecRandomCopyBytes](https://developer.apple.com/documentation/security/secrandomcopybytes%28_%3A_%3A_%3A%29), [CryptoKit HMAC](https://developer.apple.com/documentation/cryptokit/hmac)
+공통 Swift 패키지는 플랫폼 난수로 32바이트 QR 비밀을 생성하고, 활성 발급의 HMAC 검증값을 비교에 사용한다. 단일 활성 발급, 취소, 단조 시계 만료, 현재 발급의 잘못된 비밀 제출 제한 및 원자적 단일 사용을 구현했다. QR 코덱은 지문의 문자열 형식을 검사한다. tili `main` 기준으로 TLS 인증서 대조 및 네트워크 요청 제한은 구현 전이다. 아래에 Issue #3 작업 브랜치의 검증 정책을 기록한다. [PROTOCOL](PROTOCOL.md), [TEST_REPORT](TEST_REPORT.md), [SecRandomCopyBytes](https://developer.apple.com/documentation/security/secrandomcopybytes%28_%3A_%3A_%3A%29), [CryptoKit HMAC](https://developer.apple.com/documentation/cryptokit/hmac)
+
+## Issue #3 TLS 신원 정책
+
+- Agent가 서버를 시작할 때 Security.framework에서 비영구 P-256 키를 생성하고, 선택한 IPv4가 IP SAN인 24시간 유효 자체 서명 서버 인증서를 구성한다. 서버·연결의 수명 동안 같은 신원을 사용한다. 개인 키는 파일이나 Keychain에 저장하지 않는다. 서버를 다시 시작하면 새 키와 지문을 사용하며 이전 지문은 실패한다. 재시작 이후의 등록 유지와 지속 신원 정책은 세션 설계에서 다룬다.
+- 클라이언트는 TLS가 제시한 리프 인증서의 DER에 SHA-256을 적용해 QR v1 지문과 대조한다. 일치한 리프만 신뢰 앵커로 사용하고 Apple SSL 정책으로 IP SAN, 서버 용도와 인증서 유효성을 확인한다. 외부 신뢰 자료 가져오기와 TLS 세션 재개를 사용하지 않는다.
+- 인증서 검증이 실패하면 TLS에서 종료되므로 WebSocket 업그레이드가 시작되지 않는다. TLS·네트워크 실패에도 연결 보안을 낮춰 재시도하지 않는다. 전송 입력에는 QR 비밀, 발급 ID 또는 장기 자격 증명이 없다. 검증용 Debug 실행 인수는 공개 주소·포트·지문만 받으며 동일한 검증을 수행한다.
 
 ## v0.1 필수 보안 요구사항과 검증 기준
 

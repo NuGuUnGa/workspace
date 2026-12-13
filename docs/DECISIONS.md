@@ -12,6 +12,7 @@
 | D006 | 2026-12-09 | 공통 패키지 배포 타깃을 macOS 14 및 iOS/iPadOS 17로 잠정 지정한다. | SwiftUI 앱과 공통 모듈 개발의 시작점을 정한다. 해당 OS 실행과 앱 지원 범위는 별도 검증한다. | 공통 패키지 배포 타깃 | [DEVELOPMENT](DEVELOPMENT.md), [KNOWN_ISSUES](KNOWN_ISSUES.md) | 유효·잠정 |
 | D007 | 2026-12-09 | 프로젝트 이름은 tili(틸리)다. workspace는 기획·개발 관리, tili는 애플리케이션 개발을 맡는다. | 소유자가 프로젝트 이름과 각 저장소의 역할을 확정했다. | 프로젝트 식별, Git 운영과 문서 관리 | [AGENTS](../AGENTS.md), [CHANGELOG](CHANGELOG.md), [이전 근거](#d007-프로젝트-이름과-저장소-분리) | 유효 |
 | D008 | 2026-12-09 | 변경은 Issue와 작업 브랜치, PR, CI, 리뷰 및 사용자 승인 후 Squash Merge로 진행한다. | 두 저장소의 작업과 검증 근거를 연결한다. | GitHub 운영 | [AGENTS](../AGENTS.md), [조직 공통 설정](https://github.com/NuGuUnGa/.github/blob/main/docs/github-setup.md) | 확정 |
+| D009 | 2026-12-12 | Issue #3에서 Network.framework의 TLS 1.3과 WebSocket, QR v1 DER 지문을 사용하는 로컬 전송을 제안한다. | 기존 최소 OS 및 QR 계약을 유지한다. | 연결, 주소 범위, 인증서 수명 | [PROTOCOL](PROTOCOL.md#issue-3-전송-구현), [SECURITY](SECURITY.md#issue-3-tls-신원-정책) | 코드 PR 리뷰 중 |
 
 ## D007 프로젝트 이름과 저장소 분리
 

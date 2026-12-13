@@ -1,5 +1,9 @@
 # 변경 이력
 
+## 2026-12-12 로컬 WSS 전송 제안
+
+- Issue #3의 작업 브랜치에서 로컬 WSS 서버와 클라이언트, QR v1 지문 및 IP SAN 검증을 추가했다. [코드 PR #16](https://github.com/NuGuUnGa/tili/pull/16)은 리뷰 중이다. [검증 결과](TEST_REPORT.md#2026-12-12-issue-3-wss-검증)
+
 ## 2026-12-12 앱 타깃 병합
 
 - macOS 메뉴바 Agent 및 iOS/iPadOS SwiftUI 타깃이 로컬 SharedSwift를 사용하도록 구성했다. 두 scheme의 빌드와 Mac·iPhone/iPad 시뮬레이터 실행을 확인했다. tili `main` 병합 후 CI가 통과했다. [tili PR #15](https://github.com/NuGuUnGa/tili/pull/15), [병합 커밋 `5c5ab89`](https://github.com/NuGuUnGa/tili/commit/5c5ab89cb419531dafb5960615d27ee88743d720), [TEST_REPORT](TEST_REPORT.md#2026-12-12-issue-2-앱-타깃-검증)

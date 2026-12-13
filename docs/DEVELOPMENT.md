@@ -68,6 +68,18 @@ xcrun simctl launch '<simulator-id>' com.nuguunga.tili
 
 타깃 배포 설정은 공통 패키지의 macOS 14와 iOS/iPadOS 17을 따른다. 해당 최소 OS에서의 실행은 검증 전이다.
 
+## Issue #3 로컬 WSS 확인
+
+TLS 신원 생성 API를 제공하는 Xcode 26.3 이상을 사용한다. tili CI는 동일한 macOS 15 러너에서 Xcode 26.3을 선택한다. 코드 PR의 Debug 빌드에서 Agent 메뉴로 로컬 WSS 서버를 시작하고 **전송 검증 인수 복사**를 선택한다. 복사된 인수는 주소·포트·리프 지문이다. iPhone 또는 iPad 시뮬레이터에 Tili를 설치한 뒤 실행한다.
+
+```sh
+xcrun simctl launch '<simulator-id>' com.nuguunga.tili \
+  --wss-check '<host>' '<port>' '<leaf-sha256>'
+xcrun swift test --package-path packages/SharedSwift
+```
+
+올바른 지문은 **페어링 준비 완료**, 다른 지문은 **Mac의 신원을 확인할 수 없음**으로 표시한다. 서버를 재시작한 경우 새 인수를 복사한다. 실제 기기는 동일 Wi-Fi 접속 및 앱의 로컬 네트워크 권한이 필요하다. [검증 결과](TEST_REPORT.md#2026-12-12-issue-3-wss-검증)
+
 ## 개발 결과 기록
 
 실제 앱 scheme 및 실행 명령은 tili README에, 환경별 검증 결과는 workspace의 [TEST_REPORT](TEST_REPORT.md)에 기록한다. 다음 작업과 제약은 [STATUS](STATUS.md)와 [KNOWN_ISSUES](KNOWN_ISSUES.md)를 참고한다. 개발 완료 및 문서 갱신 절차는 [AGENTS](../AGENTS.md)를 따른다. 빌드 산출물과 개인 서명 설정은 커밋에서 제외한다.

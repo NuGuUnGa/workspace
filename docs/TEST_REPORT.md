@@ -89,3 +89,18 @@ xcodebuild -scheme SharedSwift \
 | SharedSwift 회귀 | `xcrun swift test --package-path packages/SharedSwift`를 실행했다. | PASS, 6/6 |
 | tili main CI | 병합 커밋 `5c5ab89`의 SharedSwift 빌드·테스트와 두 앱 타깃 빌드. [GitHub Actions](https://github.com/NuGuUnGa/tili/actions/runs/48940910217) | PASS |
 | 검증 제외 | Mac 메뉴 항목 조작, Intel Mac과 최소 OS에서의 앱 실행, iOS 실기기 서명·설치, 네트워크·QR 스캔·세션 통합. | NOT RUN |
+
+## 2026-12-12 Issue 3 WSS 검증
+
+Apple Silicon `arm64`, macOS 27.2.1, Xcode 27.0, Swift 6.4에서 [코드 PR #16](https://github.com/NuGuUnGa/tili/pull/16)의 작업 브랜치를 검증했다. 재현 절차는 [DEVELOPMENT](DEVELOPMENT.md#issue-3-로컬-wss-확인)에 있다.
+
+| 검증 유형 | 실행 범위 | 결과 |
+|---|---|---|
+| 단위·회귀 | `xcrun swift test --package-path packages/SharedSwift`에서 기존 QR v1과 일회용 인증 6개 및 새 전송 대상 검증 1개를 실행했다. | PASS, 7/7 |
+| 로컬 통합·T04 전송 범위 | 동일 Mac의 실제 TCP/TLS 리스너로 신규 테스트 6개를 실행했다. 정상 연결, 양쪽 연결 종료, 지문 불일치·교체, 만료·IP SAN 불일치, 평문 대상 및 리스너 중단을 검증했다. | PASS, 6/6 |
+| T04 실패 시 입력 보호 | 인증서 거부 사례에서 서버의 WebSocket 업그레이드 호출은 0건이었다. 평문 대상에서 첫 수신 레코드가 TLS이고 QR 비밀의 원문 바이트와 Base64가 없음을 확인했다. | PASS. 토큰과 액션의 세션 단계는 후속 검증이다. |
+| macOS Agent | `TiliAgent`를 서명 없이 빌드하고 실행했다. AppKit 실행 완료와 accessory 활성화 정책을 확인했다. | PASS. 메뉴 항목 조작은 확인하지 않았다. |
+| iOS/iPadOS 시뮬레이터 | iOS 26.5 iPhone 17 Pro와 iPad Pro 13-inch (M5)에 Debug 앱을 설치했다. Mac의 Wi-Fi IPv4에 바인딩한 같은 서버 구현과 실제 TCP/TLS를 교환했다. 올바른 지문에서 페어링 준비 상태, 다른 지문에서 신원 검증 오류 화면을 확인했다. | PASS. 두 시뮬레이터는 동일 Mac에서 실행했다. |
+| iOS Release 빌드 | `Tili` 시뮬레이터 Release 산출물의 실행 파일에서 Debug 검증 인수가 제외됨을 확인했다. | PASS |
+| 실제 무선망·실기기 | 등록된 물리 iPhone과 iPad는 연결 불가였다. 두 기기 간 동일 Wi-Fi 전송, 사용자 로컬 네트워크 권한, 최소 OS는 확인하지 못했다. | BLOCKED |
+| 범위 제외 | 실제 QR 표시·카메라 스캔, 장기 세션 인증·철회·재연결은 Issue #4 이후에 검증한다. | NOT RUN |

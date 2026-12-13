@@ -20,7 +20,7 @@ v0.1 기능 검증용 프로토타입. 성공 기준은 [PROTOTYPE](PROTOTYPE.md
 
 ## 진행 중인 기능
 
-현재 진행 중인 기능 구현은 없다.
+Issue #3 작업 브랜치에서 로컬 WSS/TLS 서버와 클라이언트, QR v1 리프 인증서 지문 검증을 구현하고 검증했다. [코드 PR #16](https://github.com/NuGuUnGa/tili/pull/16)은 리뷰 중이다. [Issue #3](https://github.com/NuGuUnGa/tili/issues/3), [검증 결과](TEST_REPORT.md#2026-12-12-issue-3-wss-검증)
 
 ## 미구현 기능
 
@@ -39,7 +39,7 @@ v0.1 기능 검증용 프로토타입. 성공 기준은 [PROTOTYPE](PROTOTYPE.md
 
 - 이전 검증에서 iPhone 18 Pro(iOS 27.0)의 XCTest 러너가 시작 단계에서 정체됐다. [KNOWN_ISSUES](KNOWN_ISSUES.md)
 
-- 실제 Wi-Fi 페어링, TLS 서버 신원 확인, Keychain·철회·재연결, 제품 앱 및 연동 테스트는 미실행이다.
+- 실기기의 동일 Wi-Fi 연결, QR 페어링, Keychain·철회·재연결, 제품 통합 및 연동 테스트는 미실행이다. Issue #3 작업 브랜치에서 실행한 TLS 검증은 테스트 보고서에 따로 기록한다.
 - 마지막 기기 확인 때 등록된 iPhone·iPad가 연결 불가였다. Intel Mac 네이티브 실행 및 최소 타깃 macOS 14·iOS/iPadOS 17 실행도 미검증이다. [KNOWN_ISSUES](KNOWN_ISSUES.md)
 
 ## 다음 우선순위 작업
