@@ -92,7 +92,7 @@ xcodebuild -scheme SharedSwift \
 
 ## 2026-12-12 Issue 3 WSS 검증
 
-Apple Silicon `arm64`, macOS 27.2.1, Xcode 27.0, Swift 6.4에서 [코드 PR #16](https://github.com/NuGuUnGa/tili/pull/16)의 작업 브랜치를 검증했다. 재현 절차는 [DEVELOPMENT](DEVELOPMENT.md#issue-3-로컬-wss-확인)에 있다.
+Apple Silicon `arm64`, macOS 27.2.1, Xcode 27.0, Swift 6.4에서 [코드 PR #16](https://github.com/NuGuUnGa/tili/pull/16)의 작업 브랜치를 검증했다. PR 최종 커밋과 병합 커밋 [`f151ecd`](https://github.com/NuGuUnGa/tili/commit/f151ecd284bfaef0308b47a5dda49696dfef0bc3)의 파일 트리가 일치한다. 재현 절차는 [DEVELOPMENT](DEVELOPMENT.md#issue-3-로컬-wss-확인)에 있다.
 
 | 검증 유형 | 실행 범위 | 결과 |
 |---|---|---|
@@ -103,4 +103,5 @@ Apple Silicon `arm64`, macOS 27.2.1, Xcode 27.0, Swift 6.4에서 [코드 PR #16]
 | iOS/iPadOS 시뮬레이터 | iOS 26.5 iPhone 17 Pro와 iPad Pro 13-inch (M5)에 Debug 앱을 설치했다. Mac의 Wi-Fi IPv4에 바인딩한 같은 서버 구현과 실제 TCP/TLS를 교환했다. 올바른 지문에서 페어링 준비 상태, 다른 지문에서 신원 검증 오류 화면을 확인했다. | PASS. 두 시뮬레이터는 동일 Mac에서 실행했다. |
 | iOS Release 빌드 | `Tili` 시뮬레이터 Release 산출물의 실행 파일에서 Debug 검증 인수가 제외됨을 확인했다. | PASS |
 | 실제 무선망·실기기 | 등록된 물리 iPhone과 iPad는 연결 불가였다. 두 기기 간 동일 Wi-Fi 전송, 사용자 로컬 네트워크 권한, 최소 OS는 확인하지 못했다. | BLOCKED |
+| tili main CI | 병합 커밋 [`f151ecd`](https://github.com/NuGuUnGa/tili/commit/f151ecd284bfaef0308b47a5dda49696dfef0bc3)의 SharedSwift 빌드·테스트와 macOS 및 iOS/iPadOS 앱 빌드. [병합 후 GitHub Actions](https://github.com/NuGuUnGa/tili/actions/runs/48947024594) | PASS |
 | 범위 제외 | 실제 QR 표시·카메라 스캔, 장기 세션 인증·철회·재연결은 Issue #4 이후에 검증한다. | NOT RUN |

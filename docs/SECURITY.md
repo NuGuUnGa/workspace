@@ -2,7 +2,7 @@
 
 ## 구현된 보안 기능
 
-공통 Swift 패키지는 플랫폼 난수로 32바이트 QR 비밀을 생성하고, 활성 발급의 HMAC 검증값을 비교에 사용한다. 단일 활성 발급, 취소, 단조 시계 만료, 현재 발급의 잘못된 비밀 제출 제한 및 원자적 단일 사용을 구현했다. QR 코덱은 지문의 문자열 형식을 검사한다. tili `main` 기준으로 TLS 인증서 대조 및 네트워크 요청 제한은 구현 전이다. 아래에 Issue #3 작업 브랜치의 검증 정책을 기록한다. [PROTOCOL](PROTOCOL.md), [TEST_REPORT](TEST_REPORT.md), [SecRandomCopyBytes](https://developer.apple.com/documentation/security/secrandomcopybytes%28_%3A_%3A_%3A%29), [CryptoKit HMAC](https://developer.apple.com/documentation/cryptokit/hmac)
+공통 Swift 패키지는 플랫폼 난수로 32바이트 QR 비밀을 생성하고, 활성 발급의 HMAC 검증값을 비교에 사용한다. 단일 활성 발급, 취소, 단조 시계 만료, 현재 발급의 잘못된 비밀 제출 제한 및 원자적 단일 사용을 구현했다. QR 코덱은 지문의 문자열 형식을 검사한다. tili `main`에는 TLS 인증서 대조가 반영됐다. 네트워크 요청 제한은 후속 검증과 구현이 필요하다. [PROTOCOL](PROTOCOL.md), [TEST_REPORT](TEST_REPORT.md), [SecRandomCopyBytes](https://developer.apple.com/documentation/security/secrandomcopybytes%28_%3A_%3A_%3A%29), [CryptoKit HMAC](https://developer.apple.com/documentation/cryptokit/hmac)
 
 ## Issue #3 TLS 신원 정책
 

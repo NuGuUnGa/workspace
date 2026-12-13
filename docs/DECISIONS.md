@@ -8,11 +8,11 @@
 | D002 | 2026-12-09 | v0.1은 Mac 한 대와 iOS/iPadOS 앱, 같은 Wi-Fi와 QR 페어링을 지원 범위로 한다. | 실제 연결과 핵심 동작을 작은 단위로 검증한다. | v0.1 기능 범위 | [PROTOTYPE](PROTOTYPE.md) | 유효 |
 | D003 | 2026-12-09 | 기본 SwiftUI 컴포넌트와 기능 로직을 분리한다. 정식 이름과 라이선스는 추후 결정한다. | 소유자가 최종 UI를 교체할 수 있게 한다. | 앱 UI와 프로젝트 식별 | [VISION](VISION.md), [PROTOTYPE](PROTOTYPE.md) | UI 분리와 라이선스 결정 보류는 유효. 이름은 [D007](#d007-프로젝트-이름과-저장소-분리)에서 확정했다. |
 | D004 | 2026-12-09 | 첫 구현은 외부 의존성 없는 공통 Swift 패키지로 분리한다. | 앱과 UI를 만들기 전에 데이터 규격과 비밀 수명 주기를 테스트한다. | `packages/SharedSwift` | [ARCHITECTURE](ARCHITECTURE.md), [TEST_REPORT](TEST_REPORT.md) | 유효 |
-| D005 | 2026-12-09 | QR v1은 IPv4, 리프 인증서 DER의 SHA-256 지문, 120초 동안 유효한 32바이트 비밀을 사용한다. 단조 시계를 적용하고 현재 발급의 잘못된 비밀 제출을 다섯 번째에서 차단한다. | 동일 Wi-Fi의 단일 Mac 연결부터 검증한다. | QR v1 계약과 일회용 로직 | [PROTOCOL](PROTOCOL.md), [SECURITY](SECURITY.md) | 유효. TLS 지문 대조는 구현 전이다. |
+| D005 | 2026-12-09 | QR v1은 IPv4, 리프 인증서 DER의 SHA-256 지문, 120초 동안 유효한 32바이트 비밀을 사용한다. 단조 시계를 적용하고 현재 발급의 잘못된 비밀 제출을 다섯 번째에서 차단한다. | 동일 Wi-Fi의 단일 Mac 연결부터 검증한다. | QR v1 계약과 일회용 로직 | [PROTOCOL](PROTOCOL.md), [SECURITY](SECURITY.md) | 유효. TLS 지문 대조는 D009에 따라 tili main에 반영됐다. |
 | D006 | 2026-12-09 | 공통 패키지 배포 타깃을 macOS 14 및 iOS/iPadOS 17로 잠정 지정한다. | SwiftUI 앱과 공통 모듈 개발의 시작점을 정한다. 해당 OS 실행과 앱 지원 범위는 별도 검증한다. | 공통 패키지 배포 타깃 | [DEVELOPMENT](DEVELOPMENT.md), [KNOWN_ISSUES](KNOWN_ISSUES.md) | 유효·잠정 |
 | D007 | 2026-12-09 | 프로젝트 이름은 tili(틸리)다. workspace는 기획·개발 관리, tili는 애플리케이션 개발을 맡는다. | 소유자가 프로젝트 이름과 각 저장소의 역할을 확정했다. | 프로젝트 식별, Git 운영과 문서 관리 | [AGENTS](../AGENTS.md), [CHANGELOG](CHANGELOG.md), [이전 근거](#d007-프로젝트-이름과-저장소-분리) | 유효 |
 | D008 | 2026-12-09 | 변경은 Issue와 작업 브랜치, PR, CI, 리뷰 및 사용자 승인 후 Squash Merge로 진행한다. | 두 저장소의 작업과 검증 근거를 연결한다. | GitHub 운영 | [AGENTS](../AGENTS.md), [조직 공통 설정](https://github.com/NuGuUnGa/.github/blob/main/docs/github-setup.md) | 확정 |
-| D009 | 2026-12-12 | Issue #3에서 Network.framework의 TLS 1.3과 WebSocket, QR v1 DER 지문을 사용하는 로컬 전송을 제안한다. | 기존 최소 OS 및 QR 계약을 유지한다. | 연결, 주소 범위, 인증서 수명 | [PROTOCOL](PROTOCOL.md#issue-3-전송-구현), [SECURITY](SECURITY.md#issue-3-tls-신원-정책) | 코드 PR 리뷰 중 |
+| D009 | 2026-12-12 | Issue #3에서 Network.framework의 TLS 1.3과 WebSocket, QR v1 DER 지문을 사용하는 로컬 전송을 채택한다. | 기존 최소 OS 및 QR 계약을 유지한다. | 연결, 주소 범위, 인증서 수명 | [PROTOCOL](PROTOCOL.md#issue-3-전송-구현), [SECURITY](SECURITY.md#issue-3-tls-신원-정책) | tili main 병합 완료. [`f151ecd`](https://github.com/NuGuUnGa/tili/commit/f151ecd284bfaef0308b47a5dda49696dfef0bc3) |
 
 ## D007 프로젝트 이름과 저장소 분리
 
