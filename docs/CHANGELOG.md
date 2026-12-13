@@ -1,8 +1,12 @@
 # 변경 이력
 
-## 2026-12-12 로컬 WSS 전송 제안
+## 2026-12-13 QR 페어링 변경 제안
 
-- Issue #3의 작업 브랜치에서 로컬 WSS 서버와 클라이언트, QR v1 지문 및 IP SAN 검증을 추가했다. [코드 PR #16](https://github.com/NuGuUnGa/tili/pull/16)은 리뷰 중이다. [검증 결과](TEST_REPORT.md#2026-12-12-issue-3-wss-검증)
+- Agent의 QR 발급과 iOS/iPadOS 스캔을 기존 TLS 신원 검증 및 원자적 일회용 인증에 연결했다. 검증과 병합 상태는 PR에서 확인한다. [코드 PR #17](https://github.com/NuGuUnGa/tili/pull/17) · [검증 결과](TEST_REPORT.md#2026-12-13-issue-4-qr-페어링-검증)
+
+## 2026-12-12 로컬 WSS 전송 병합
+
+- 로컬 WSS 서버·클라이언트, QR v1 지문 및 IP SAN 검증을 tili `main`에 Squash Merge했다. Issue #3은 종료됐고 병합 후 CI가 통과했다. [코드 PR #16](https://github.com/NuGuUnGa/tili/pull/16), [`f151ecd`](https://github.com/NuGuUnGa/tili/commit/f151ecd284bfaef0308b47a5dda49696dfef0bc3), [병합 후 GitHub Actions](https://github.com/NuGuUnGa/tili/actions/runs/48947024594) [검증 결과](TEST_REPORT.md#2026-12-12-issue-3-wss-검증)
 
 ## 2026-12-12 앱 타깃 병합
 

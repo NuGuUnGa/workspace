@@ -70,7 +70,7 @@ xcrun simctl launch '<simulator-id>' com.nuguunga.tili
 
 ## Issue #3 로컬 WSS 확인
 
-TLS 신원 생성 API를 제공하는 Xcode 26.3 이상을 사용한다. tili CI는 동일한 macOS 15 러너에서 Xcode 26.3을 선택한다. 코드 PR의 Debug 빌드에서 Agent 메뉴로 로컬 WSS 서버를 시작하고 **전송 검증 인수 복사**를 선택한다. 복사된 인수는 주소·포트·리프 지문이다. iPhone 또는 iPad 시뮬레이터에 Tili를 설치한 뒤 실행한다.
+TLS 신원 생성 API를 제공하는 Xcode 26.3 이상을 사용한다. tili CI는 동일한 macOS 15 러너에서 Xcode 26.3을 선택한다. tili `main`의 Debug 빌드에서 Agent 메뉴로 로컬 WSS 서버를 시작하고 **전송 검증 인수 복사**를 선택한다. 복사된 인수는 주소·포트·리프 지문이다. iPhone 또는 iPad 시뮬레이터에 Tili를 설치한 뒤 실행한다.
 
 ```sh
 xcrun simctl launch '<simulator-id>' com.nuguunga.tili \
@@ -79,6 +79,12 @@ xcrun swift test --package-path packages/SharedSwift
 ```
 
 올바른 지문은 **페어링 준비 완료**, 다른 지문은 **Mac의 신원을 확인할 수 없음**으로 표시한다. 서버를 재시작한 경우 새 인수를 복사한다. 실제 기기는 동일 Wi-Fi 접속 및 앱의 로컬 네트워크 권한이 필요하다. [검증 결과](TEST_REPORT.md#2026-12-12-issue-3-wss-검증)
+
+## Issue #4 QR 페어링 검증
+
+[코드 PR #17](https://github.com/NuGuUnGa/tili/pull/17)의 앱에서 Agent 메뉴의 **로컬 WSS 서버 시작**, **QR 페어링 시작**을 차례로 선택한다. 같은 Wi-Fi의 iPhone/iPad에서 **페어링 QR 스캔**을 선택하고 카메라·로컬 네트워크 접근을 허용한 뒤 화면의 QR을 스캔한다. **페어링 인증 완료**는 일회용 QR 소비가 성공했음을 표시한다.
+
+통합 테스트는 tili 루트에서 `xcrun swift test --package-path packages/SharedSwift`로 실행한다. 실제 권한 거부를 검증하려면 실기기에서 카메라와 로컬 네트워크 권한을 각각 거부한 후 오류 문구와 설정 경로를 확인한다. [검증 결과](TEST_REPORT.md#2026-12-13-issue-4-qr-페어링-검증)
 
 ## 개발 결과 기록
 

@@ -7,7 +7,7 @@
 - `packages/SharedSwift`는 앱 간에 공유할 QR JSON 코덱, 페어링 오류 타입과 일회용 비밀 검증을 제공한다. [QR v1 규격](PROTOCOL.md#구현된-qr-v1)
 - `shared/protocol`에 QR JSON Schema를, 패키지 테스트 리소스에 fixture를 둔다. 현재 동작은 공통 패키지 내부에서 검증했다. [TEST_REPORT](TEST_REPORT.md)
 
-## Issue #3 작업 브랜치
+## Issue #3 로컬 WSS 전송
 
 - `packages/SharedSwift`의 `LocalWSSServer`와 `PinnedWSSClient`가 Network.framework로 전송을 구성한다. macOS Agent 메뉴와 iOS/iPadOS 화면은 공개 연결 상태를 표시한다.
 - `LocalWSSEndpoint`는 기존 `PairingOffer`에서 호스트·포트·지문만 추출한다. 일회용 발급·검증 모듈과 QR v1 스키마를 유지한다. [PROTOCOL](PROTOCOL.md#issue-3-전송-구현)
@@ -23,7 +23,7 @@
 
 ## 검토 중
 
-- 전송 계층은 Network.framework의 TLS와 WebSocket 조합을 먼저 검증한다. SDK/통합 검증 결과를 바탕으로 채택을 결정한다. 별도 서버 라이브러리가 필요해지면 [AGENTS](../AGENTS.md)의 확인 절차를 따른다. [NWProtocolTLS](https://developer.apple.com/documentation/network/nwprotocoltls), [NWProtocolWebSocket](https://developer.apple.com/documentation/network/nwprotocolwebsocket)
+- 전송 계층은 Network.framework의 TLS와 WebSocket 조합을 사용한다. 로컬 통합에서 검증했으며 실기기 검증은 남아 있다. 별도 서버 라이브러리가 필요해지면 [AGENTS](../AGENTS.md)의 확인 절차를 따른다. [NWProtocolTLS](https://developer.apple.com/documentation/network/nwprotocoltls), [NWProtocolWebSocket](https://developer.apple.com/documentation/network/nwprotocolwebsocket)
 - AVFoundation 등 공식 스캔 API의 호환성, 인증서 발급·갱신 방법, 구체적인 메시지 이름과 envelope는 검토 중이다. [PROTOCOL](PROTOCOL.md)
 
 ## v0.1 연동 계획
