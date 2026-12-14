@@ -130,8 +130,9 @@ Apple Silicon `arm64`, macOS 27.2.1, Xcode 27.0, Swift 6.4에서 [코드 PR #16]
 | T06 로컬 재연결 | 저장 데이터를 공유하는 새 클라이언트·서버 인스턴스, 동일 endpoint 복구와 최신 snapshot, 포트 변경·새 지문 거부를 확인했다. | PASS |
 | T17 Git 및 전송 실패 | 변경 파일과 고정 fixture를 검토하고 Git의 개인 키·GitHub 토큰 패턴을 확인했다. 평문 대상에서는 TLS 레코드와 QR 비밀 미전송을 확인했다. | PASS |
 | T17 실제 제품 로그 | 서명된 앱의 실제 페어링·재연결·철회 중 시스템 진단을 수집해 토큰·키·비밀 비노출을 확인한다. | NOT RUN |
-| macOS Agent | unsigned Debug 빌드 및 메뉴바 프로세스 실행 확인. 독립 Data Protection Keychain 호출은 `-34018`을 반환했다. | 실행 PASS, 서명된 앱 Keychain BLOCKED |
+| macOS Agent | unsigned Debug 빌드 및 메뉴바 프로세스 실행 확인. 서명 없는 호출과 프로비저닝 없이 Apple Development로 서명한 독립 Probe에서 Data Protection Keychain 저장이 `-34018`을 반환했다. | 실행 PASS, 서명된 앱 Keychain BLOCKED |
 | iOS/iPadOS 앱 | Debug 시뮬레이터 빌드와 iPhone 17 Pro·iPad Pro 13-inch (M5), iOS 26.5 실행 확인. | PASS |
-| iPad 시뮬레이터 Keychain | 독립 SwiftPM XCTest 러너에서 실제 Keychain 저장 테스트가 `-34018`로 실패했다. 앱 프로세스에서 서명된 저장·재실행은 별도 확인이 필요하다. | FAIL (해당 러너), 제품 BLOCKED |
+| iPad 시뮬레이터 Keychain | 독립 SwiftPM XCTest 러너는 12개 통과, Keychain 저장 1개는 `-34018`로 실패했다. | FAIL (해당 러너, 12/13) |
+| iPhone·iPad Keychain Probe | 실제 앱 타깃에 동일한 `SessionKeychain` 소스를 넣은 별도 임시 앱을 시뮬레이터용으로 서명했다. 각 시뮬레이터에서 쓰기·갱신, 프로세스 종료·재실행 후 조회, 삭제를 확인했다. | PASS, 제품의 종단간 연결은 별도 |
 | 실기기 및 실제 Wi-Fi | 확인 시 등록 iPhone과 iPad가 모두 연결 불가였다. 서명된 양쪽 앱, 같은 Wi-Fi의 실제 스캔, 단절·복구, 앱/Agent 재실행 및 제품 로그 검증이 필요하다. | BLOCKED |
 | 호환성 | macOS 14, iOS/iPadOS 17 및 Intel Mac 네이티브 동작. | NOT RUN |
