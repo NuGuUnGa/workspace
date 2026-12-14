@@ -108,7 +108,7 @@ Apple Silicon `arm64`, macOS 27.2.1, Xcode 27.0, Swift 6.4에서 [코드 PR #16]
 
 ## 2026-12-13 Issue 4 QR 페어링 검증
 
-[코드 PR #17](https://github.com/NuGuUnGa/tili/pull/17)의 작업 브랜치를 Apple Silicon Mac의 Xcode 27.0에서 검증했다.
+[코드 PR #17](https://github.com/NuGuUnGa/tili/pull/17)의 작업 브랜치를 Apple Silicon Mac의 Xcode 27.0에서 검증했다. tili `main`에 병합됐고 Issue #4는 종료됐다. [`35eb134`](https://github.com/NuGuUnGa/tili/commit/35eb1345a64e303086045b98293b649044436404) · [병합 후 GitHub Actions](https://github.com/NuGuUnGa/tili/actions/runs/49099904216)
 
 | 항목 | 범위 | 결과 |
 |---|---|---|
@@ -117,3 +117,21 @@ Apple Silicon `arm64`, macOS 27.2.1, Xcode 27.0, Swift 6.4에서 [코드 PR #16]
 | 앱 실행 | macOS Agent를 빌드하고 accessory 실행을 확인했다. iOS 26.5의 iPhone 17 Pro 및 iPad Pro 13-inch (M5)에 앱을 설치·실행했다. | PASS |
 | T02 실기기·T07 | 등록된 물리 iPhone 및 iPad 연결 불가. 물리 카메라 스캔, 두 기기 간 Wi-Fi 전송 및 카메라·로컬 네트워크 권한 거부는 실행하지 못했다. | BLOCKED |
 | 후속 범위 | 장기 세션·Keychain·철회·자동 재연결, 영구 서버 신원 및 최소 OS 실행은 검증하지 않았다. | NOT RUN |
+
+## 2026-12-14 Issue 5 Keychain 세션 검증
+
+[코드 PR #18](https://github.com/NuGuUnGa/tili/pull/18) 작업 브랜치를 Apple Silicon 및 Xcode 27.0에서 검증했다. 이전 Issue #4 문서 PR은 workspace `main`에 병합됐고 [병합 후 문서 CI](https://github.com/NuGuUnGa/workspace/actions/runs/49099946130)가 통과했다.
+
+| 항목 | 유형과 실행 결과 | 상태 |
+|---|---|---|
+| 기존 회귀 | `xcrun swift test --package-path packages/SharedSwift`로 기존 19개와 신규 11개를 실행했다. | PASS, 30/30 |
+| T04 세션 | 단위 및 실제 로컬 TCP/TLS/WSS. 정상·오류·누락·철회 토큰, 기기 ID, 중복 인증, 인증 전 snapshot·액션 거부, 저장 오류·손상 및 저장 지문 검증. 세션 오류 주입에는 테스트 저장소를 사용했다. | PASS |
+| T05 철회 | 로컬 TCP/TLS/WSS에서 모바일 및 Agent 철회, 활성 연결 종료, 이전 토큰 거부, 오프라인 로컬 삭제와 미확인 상태를 확인했다. 동시 QR 요청은 기존 회귀로 검증했다. | PASS |
+| T06 로컬 재연결 | 저장 데이터를 공유하는 새 클라이언트·서버 인스턴스, 동일 endpoint 복구와 최신 snapshot, 포트 변경·새 지문 거부를 확인했다. | PASS |
+| T17 Git 및 전송 실패 | 변경 파일과 고정 fixture를 검토하고 Git의 개인 키·GitHub 토큰 패턴을 확인했다. 평문 대상에서는 TLS 레코드와 QR 비밀 미전송을 확인했다. | PASS |
+| T17 실제 제품 로그 | 서명된 앱의 실제 페어링·재연결·철회 중 시스템 진단을 수집해 토큰·키·비밀 비노출을 확인한다. | NOT RUN |
+| macOS Agent | unsigned Debug 빌드 및 메뉴바 프로세스 실행 확인. 독립 Data Protection Keychain 호출은 `-34018`을 반환했다. | 실행 PASS, 서명된 앱 Keychain BLOCKED |
+| iOS/iPadOS 앱 | Debug 시뮬레이터 빌드와 iPhone 17 Pro·iPad Pro 13-inch (M5), iOS 26.5 실행 확인. | PASS |
+| iPad 시뮬레이터 Keychain | 독립 SwiftPM XCTest 러너에서 실제 Keychain 저장 테스트가 `-34018`로 실패했다. 앱 프로세스에서 서명된 저장·재실행은 별도 확인이 필요하다. | FAIL (해당 러너), 제품 BLOCKED |
+| 실기기 및 실제 Wi-Fi | 확인 시 등록 iPhone과 iPad가 모두 연결 불가였다. 서명된 양쪽 앱, 같은 Wi-Fi의 실제 스캔, 단절·복구, 앱/Agent 재실행 및 제품 로그 검증이 필요하다. | BLOCKED |
+| 호환성 | macOS 14, iOS/iPadOS 17 및 Intel Mac 네이티브 동작. | NOT RUN |

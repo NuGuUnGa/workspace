@@ -12,6 +12,10 @@
 - `packages/SharedSwift`의 `LocalWSSServer`와 `PinnedWSSClient`가 Network.framework로 전송을 구성한다. macOS Agent 메뉴와 iOS/iPadOS 화면은 공개 연결 상태를 표시한다.
 - `LocalWSSEndpoint`는 기존 `PairingOffer`에서 호스트·포트·지문만 추출한다. 일회용 발급·검증 모듈과 QR v1 스키마를 유지한다. [PROTOCOL](PROTOCOL.md#issue-3-전송-구현)
 
+## Issue #5 Keychain 세션
+
+작업 브랜치의 `SessionKeychain`은 역할별 등록 하나를 저장한다. `SessionRegistry`는 Agent의 등록 상태와 검증, `SessionMessage`는 WSS 메시지 계약을 맡는다. `PinnedWSSClient`는 전송 검증과 인증, 재시도 및 snapshot 수신을 관리한다. 앱 화면은 상태를 구독하고 페어링·해제·철회 동작을 호출한다. [코드 PR #18](https://github.com/NuGuUnGa/tili/pull/18)
+
 ## 확정된 v0.1 구조와 미구현 항목
 
 | 구성 요소 | 책임 |
