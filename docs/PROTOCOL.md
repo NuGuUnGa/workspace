@@ -22,13 +22,28 @@ JSON Schema는 JSON 필드 구조와 포맷을 나타낸다. Swift 디코더는 
 
 tili `main`의 전송은 TLS 1.3을 사용하는 `wss://<IPv4>:<port>/`로 연결한다. 리스너는 Agent가 선택한 Wi-Fi 인터페이스의 사설 또는 링크 로컬 IPv4 주소에만 바인딩하며, 같은 서브넷의 피어 한 대를 받는다. 클라이언트는 사설·링크 로컬 IPv4 및 포트와 QR v1 지문 형식을 요구한다.
 
-`verified` 상태는 인증서 검증과 WebSocket 업그레이드가 모두 성공한 뒤에만 표시한다. 이 전송만으로 애플리케이션 인증이나 기기 등록이 성립하지 않는다. Issue #3의 전송은 제어 프레임만 다룬다. Issue #4의 작업 브랜치에서 아래의 페어링 메시지를 추가한다. 서버·클라이언트는 연결 수립을 최대 10초 기다린다. [SECURITY](SECURITY.md#issue-3-tls-신원-정책)
+`verified` 상태는 인증서 검증과 WebSocket 업그레이드가 모두 성공한 뒤에만 표시한다. 이 전송만으로 애플리케이션 인증이나 기기 등록이 성립하지 않는다. Issue #3의 전송은 제어 프레임만 다룬다. Issue #4 병합에서 아래의 페어링 메시지를 추가했다. 서버·클라이언트는 연결 수립을 최대 10초 기다린다. [SECURITY](SECURITY.md#issue-3-tls-신원-정책)
 
 ## Issue #4 페어링 메시지
 
 [코드 PR #17](https://github.com/NuGuUnGa/tili/pull/17)에서 TLS 신원 검증과 WebSocket 업그레이드가 완료된 뒤 클라이언트가 바이너리 프레임으로 `pair.request`를 한 번 보낸다. UTF-8 JSON의 `version`은 1이며, 본문에는 `offerID`(UUID)와 `secret`(32바이트의 Base64)만 포함한다. 응답은 `pair.result`, 버전 1, `result`의 `accepted`·`rejected`·`expired` 중 하나다. 앱은 전송 준비와 일회용 인증 성공을 구분하고, 결과 후 해당 단기 연결을 닫는다.
 
 Agent는 1 KiB 메시지 한도, 연결당 한 요청 및 연결 수립을 포함한 10초 피어 제한을 적용한다. QR 인증 프레임은 10초 이동 구간에서 리스너 전체 최대 5개를 처리하며, 형식 오류도 이 한도에 포함한다. 새 QR 발급으로 이 한도가 초기화되지 않는다.
+
+## Issue #5 Keychain 세션
+
+아래 계약은 [코드 PR #18](https://github.com/NuGuUnGa/tili/pull/18)의 작업 브랜치 기준이다. QR v1과 `pair.request`를 그대로 사용한다. QR을 단 한 번 소비한 뒤 Agent가 대기 등록을 저장한다. `pair.result`의 `accepted`에는 `credentials`(`deviceID` UUID 및 `token` 32바이트 Base64)가 들어간다. 저장 또는 발급 실패는 `storageUnavailable`로 반환한다. 모바일은 저장 후 같은 연결에서 토큰을 제출해 대기 등록을 확정한다. 확정 전에 연결이 닫히면 대기 등록을 철회한다.
+
+| 메시지 | 필드 및 처리 |
+|---|---|
+| `session.auth` | `credentials` 필수. 한 연결에서 한 번 처리한다. 재연결에서도 저장된 TLS 지문 검증 후에 보낸다. |
+| `session.auth.result` | `result`는 `accepted`, `rejected`, `revoked`, `storageUnavailable` 중 하나다. |
+| `session.snapshot` / `session.snapshot.result` | 인증된 연결만 요청할 수 있다. 응답의 `result`는 `accepted`이며 현재 세션 연결만 확인한다. |
+| `session.revoke` / `session.revoke.result` | 인증된 연결에서 요청한다. 응답은 `revoked` 또는 `storageUnavailable`이며 Agent 로컬 철회에도 결과를 알린 뒤 연결을 닫는다. |
+
+메시지는 바이너리 WSS 프레임 안의 UTF-8 JSON이며, 각 `type`과 정수 `version: 1`이 필요하다. 각 프레임은 최대 1 KiB이고 잘못된 메시지와 인증 전 snapshot·액션은 연결을 닫는다. 첫 인증은 QR과 함께 리스너의 10초당 5건 한도를 사용한다. 같은 연결의 대기 등록 확인은 별도 시도를 소비하지 않는다.
+
+재연결은 저장된 IPv4·포트에만 시도한다. 포그라운드에서 1·2·4·8·16초 간격으로 제한해 재시도하며, 네트워크 경로 복구 시 다시 연결한다. 저장 지문 검증과 토큰 인증, 최신 snapshot 수신이 모두 완료되면 연결 성공을 표시한다. 지문이 변경됐거나 기존 주소를 사용할 수 없으면 새 QR 등록 경로를 안내한다. 오프라인 해제는 모바일 Keychain만 지우고 서버 철회 미확인으로 표시한다.
 
 ## 확정된 전송·세션 요구사항
 

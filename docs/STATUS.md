@@ -6,7 +6,7 @@ v0.1 기능 검증용 프로토타입. 성공 기준은 [PROTOTYPE](PROTOTYPE.md
 
 ## 마지막 갱신 날짜
 
-2026-12-13
+2026-12-14
 
 ## 현재 구현 상태
 
@@ -20,13 +20,14 @@ v0.1 기능 검증용 프로토타입. 성공 기준은 [PROTOTYPE](PROTOTYPE.md
 
 - 로컬 TLS 1.3/WSS 서버·클라이언트와 QR v1 리프 지문 검증을 tili `main`에 병합했다. [PR #16](https://github.com/NuGuUnGa/tili/pull/16), [`f151ecd`](https://github.com/NuGuUnGa/tili/commit/f151ecd284bfaef0308b47a5dda49696dfef0bc3), [병합 후 GitHub Actions](https://github.com/NuGuUnGa/tili/actions/runs/48947024594)
 
+- Issue #4의 QR 표시·스캔·일회용 인증을 tili `main`에 병합했고 Issue를 종료했다. [코드 PR #17](https://github.com/NuGuUnGa/tili/pull/17) · [`35eb134`](https://github.com/NuGuUnGa/tili/commit/35eb1345a64e303086045b98293b649044436404) · [병합 후 GitHub Actions](https://github.com/NuGuUnGa/tili/actions/runs/49099904216)
+
 ## 진행 중인 기능
 
-Issue #3은 종료됐다. Issue #4의 QR 표시·스캔·일회용 인증을 작업 브랜치에서 구현하고 로컬 TCP/TLS 경로를 검증했다. [코드 PR #17](https://github.com/NuGuUnGa/tili/pull/17) · [검증 결과](TEST_REPORT.md#2026-12-13-issue-4-qr-페어링-검증)
+Issue #5 작업 브랜치에서 Keychain 등록, 토큰 인증, 양쪽 철회, 오프라인 해제 및 저장 endpoint 재연결을 연결했다. 코드 PR은 리뷰 중이다. [코드 PR #18](https://github.com/NuGuUnGa/tili/pull/18) · [Issue #5 검증 결과](TEST_REPORT.md#2026-12-14-issue-5-keychain-세션-검증)
 
 ## 미구현 기능
 
-- QR 표시·카메라 스캔, Wi-Fi 페어링과 세션 보관·철회·자동 재연결.
 - 시스템 모니터링·제어, 기본 페이지·위젯·로컬 레이아웃, 감성 위젯과 화면 유지 옵션.
 - Codex·GitHub·Apple Music 기본 연동과 설정·진단.
 
@@ -41,12 +42,12 @@ Issue #3은 종료됐다. Issue #4의 QR 표시·스캔·일회용 인증을 작
 
 - 이전 검증에서 iPhone 18 Pro(iOS 27.0)의 XCTest 러너가 시작 단계에서 정체됐다. [KNOWN_ISSUES](KNOWN_ISSUES.md)
 
-- 실기기의 동일 Wi-Fi 연결, QR 페어링, Keychain·철회·재연결, 제품 통합 및 연동 테스트는 미실행이다. Issue #3의 로컬 TLS 검증과 병합 후 CI는 테스트 보고서에 기록했다.
+- Issue #5 작업 브랜치에서 기존 19개를 포함한 macOS 테스트 30개와 로컬 TCP/TLS/WSS, 양쪽 앱 빌드 및 실행을 확인했다. 서명된 제품에서의 Keychain 지속성, 실제 기기의 QR·Wi-Fi·권한·세션 복구와 제품 연동은 추가 검증이 필요하다. [Issue #5 검증 결과](TEST_REPORT.md#2026-12-14-issue-5-keychain-세션-검증)
 - 마지막 기기 확인 때 등록된 iPhone·iPad가 연결 불가였다. Intel Mac 네이티브 실행 및 최소 타깃 macOS 14·iOS/iPadOS 17 실행도 미검증이다. [KNOWN_ISSUES](KNOWN_ISSUES.md)
 
 ## 다음 우선순위 작업
 
-1. 같은 Wi-Fi에서 실제 QR 페어링과 권한·실패 경로를 검증한다.
+1. Issue #5를 리뷰하고 서명된 앱 및 동일 Wi-Fi 실기기에서 앱 재실행, 철회, 복구와 진단 로그를 검증한다.
 2. 인증된 연결에서 실제 CPU/RAM 조회 및 음량 제어를 검증한다.
 
 ## 관련 테스트 및 문서

@@ -86,6 +86,15 @@ xcrun swift test --package-path packages/SharedSwift
 
 통합 테스트는 tili 루트에서 `xcrun swift test --package-path packages/SharedSwift`로 실행한다. 실제 권한 거부를 검증하려면 실기기에서 카메라와 로컬 네트워크 권한을 각각 거부한 후 오류 문구와 설정 경로를 확인한다. [검증 결과](TEST_REPORT.md#2026-12-13-issue-4-qr-페어링-검증)
 
+## Issue #5 세션 검증
+
+세션 저장을 확인할 때는 Data Protection Keychain을 사용하는 앱에 유효한 로컬 개발 서명과 프로비저닝을 적용한다. 서명 정보는 로컬 Xcode에서 지정한다. 기본 SwiftPM 테스트 러너와 서명 없는 앱 빌드에서의 실행 결과는 [Issue #5 검증 결과](TEST_REPORT.md#2026-12-14-issue-5-keychain-세션-검증)를 참고한다. [Apple Keychain 기술 노트](https://developer.apple.com/documentation/technotes/tn3137-on-mac-keychains)
+
+1. 기존 QR 절차를 수행해 모바일이 연결 상태까지 표시하는지 확인한다.
+2. Agent와 리스너를 유지한 채 모바일을 종료 후 실행하고, Wi-Fi를 끊었다 복구해 같은 지문으로 재인증 및 snapshot 반영을 확인한다.
+3. 모바일에서 연결 해제 후 같은 등록으로 연결을 시도한다. 다시 페어링해 Agent 메뉴의 철회를 시험한다. 오프라인 해제 시 로컬 삭제와 서버 확인 여부를 따로 확인한다.
+4. Agent를 다시 시작해 지문 변경에 따른 거부를 확인한다. 새 QR로 등록을 복구한다.
+
 ## 개발 결과 기록
 
 실제 앱 scheme 및 실행 명령은 tili README에, 환경별 검증 결과는 workspace의 [TEST_REPORT](TEST_REPORT.md)에 기록한다. 다음 작업과 제약은 [STATUS](STATUS.md)와 [KNOWN_ISSUES](KNOWN_ISSUES.md)를 참고한다. 개발 완료 및 문서 갱신 절차는 [AGENTS](../AGENTS.md)를 따른다. 빌드 산출물과 개인 서명 설정은 커밋에서 제외한다.

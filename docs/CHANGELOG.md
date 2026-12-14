@@ -1,8 +1,12 @@
 # 변경 이력
 
-## 2026-12-13 QR 페어링 변경 제안
+## 2026-12-14 Keychain 세션 변경 제안
 
-- Agent의 QR 발급과 iOS/iPadOS 스캔을 기존 TLS 신원 검증 및 원자적 일회용 인증에 연결했다. 검증과 병합 상태는 PR에서 확인한다. [코드 PR #17](https://github.com/NuGuUnGa/tili/pull/17) · [검증 결과](TEST_REPORT.md#2026-12-13-issue-4-qr-페어링-검증)
+- 작업 브랜치에 세션 토큰 발급·Keychain 저장, 재연결·snapshot, 양쪽 철회 및 오프라인 해제를 추가했다. 코드 PR은 리뷰 중이다. [코드 PR #18](https://github.com/NuGuUnGa/tili/pull/18) · [Issue #5 검증 결과](TEST_REPORT.md#2026-12-14-issue-5-keychain-세션-검증)
+
+## 2026-12-13 QR 페어링 병합
+
+- Agent의 QR 발급과 iOS/iPadOS 스캔을 기존 TLS 신원 검증 및 원자적 일회용 인증에 연결했다. Issue #4를 종료했고 병합 후 CI가 통과했다. [코드 PR #17](https://github.com/NuGuUnGa/tili/pull/17) · [`35eb134`](https://github.com/NuGuUnGa/tili/commit/35eb1345a64e303086045b98293b649044436404) · [병합 후 GitHub Actions](https://github.com/NuGuUnGa/tili/actions/runs/49099904216) · [검증 결과](TEST_REPORT.md#2026-12-13-issue-4-qr-페어링-검증)
 
 ## 2026-12-12 로컬 WSS 전송 병합
 
